@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description,
-  openGraph: { title: `${SITE_NAME}: ${SITE_TAGLINE}`, description, type: "website" },
+  openGraph: { title: `${SITE_NAME}: ${SITE_TAGLINE}`, description, type: "website", images: ["/media/og.jpg"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

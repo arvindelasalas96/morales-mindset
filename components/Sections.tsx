@@ -7,6 +7,9 @@ import { ROUTINE, TEACHES, NOT_THIS } from "@/content/routine";
 import { MEMBERSHIP, COACHING } from "@/content/membership";
 import { CREDENTIALS, FRIEND } from "@/content/credentials";
 import { STORY_CLOSER } from "@/content/story";
+import Photo from "@/components/Photo";
+import YouTube from "@/components/YouTube";
+import { MEDIA, YOUTUBE_IDS } from "@/content/media";
 
 const wrap = "px-6 sm:px-10";
 
@@ -23,10 +26,12 @@ export function Stats() {
           return (
             <Parallax key={s.small} y={[-10, -18, -26][i]} className={i === 1 ? "sm:mt-16" : i === 2 ? "sm:mt-32" : ""}>
               <div className="on-dark card bg-night text-bone aspect-[4/5] p-6 flex flex-col justify-between relative">
+                <Photo media={[MEDIA.garage, MEDIA.vest, MEDIA.tri][i]} sizes="(min-width: 640px) 33vw, 100vw" className="opacity-70" />
+                <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/10" aria-hidden="true" />
                 <div className="grain-local" aria-hidden="true" />
                 <span className="absolute top-4 right-4 h-2.5 w-2.5 rounded-full bg-ember" aria-hidden="true" />
-                <Art className="w-1/2 h-auto text-ember" />
-                <div>
+                <Art className="relative w-1/2 h-auto text-ember" />
+                <div className="relative">
                   <p className="display text-[clamp(3.5rem,7vw,6rem)] leading-[0.85]">
                     {s.big}
                     <span className="block text-[0.42em]">{s.small}</span>
@@ -105,7 +110,15 @@ function Row({
   );
 }
 
-function Seam({ label, ratio = "aspect-[4/5]" }: { label: string; ratio?: string }) {
+type Media = { src: string; alt: string; w: number; h: number };
+function Seam({ label, ratio = "aspect-[4/5]", media }: { label: string; ratio?: string; media?: Media }) {
+  if (media) {
+    return (
+      <div className={`card bg-night ${ratio} w-full relative`}>
+        <Photo media={media} />
+      </div>
+    );
+  }
   return (
     <div className={`card seam ${ratio} w-full`}>
       <span className="flex items-center gap-2 text-xs">
@@ -127,7 +140,14 @@ export function DarkRows() {
         lines={["Freedom", "to move"]}
         body={[ROUTINE.lead, ...ROUTINE.body]}
         cta={{ label: "Get the free routine", href: "/free" }}
-        media={<Seam label="Video: Will doing the daily routine" />}
+        media={
+          <div className="card bg-night aspect-[4/5] w-full relative">
+            <YouTube id={YOUTUBE_IDS[1]} title="Will's daily routine">
+              <Photo media={MEDIA.thumb9090} />
+              <div className="absolute inset-0 bg-night/30" aria-hidden="true" />
+            </YouTube>
+          </div>
+        }
       />
       <Row
         flip
@@ -180,7 +200,7 @@ export function DarkRows() {
         lines={["Will Morales"]}
         body={[COACHING.body]}
         cta={{ label: COACHING.button, href: "/membership" }}
-        media={<Seam label="Photo: Will, kettlebell or training" />}
+        media={<Seam label="" media={MEDIA.gravel} />}
       >
         <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-bone/60 pt-2">
           {CREDENTIALS.map((c) => (
@@ -204,10 +224,10 @@ export function BigWord({ word }: { word: string }) {
       </Parallax>
       <div className={`relative ${wrap} w-full py-24 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-center`}>
         <Parallax y={-16}>
-          <Seam label="Photo 1" ratio="aspect-[3/4]" />
+          <Seam label="" ratio="aspect-[3/4]" media={MEDIA.yurt} />
         </Parallax>
         <Parallax y={10} className="sm:-mt-24">
-          <Seam label="Photo 2" ratio="aspect-square" />
+          <Seam label="" ratio="aspect-square" media={MEDIA.handstand} />
         </Parallax>
         <div className="flex flex-col items-center text-center gap-3 col-span-2 sm:col-span-1">
           <p className="display text-xl">Follow Will</p>
@@ -221,7 +241,7 @@ export function BigWord({ word }: { word: string }) {
           <p className="text-xs text-night/60">Handles coming</p>
         </div>
         <Parallax y={-22} className="sm:mt-24">
-          <Seam label="Photo 3" ratio="aspect-[3/4]" />
+          <Seam label="" ratio="aspect-[3/4]" media={MEDIA.tri} />
         </Parallax>
       </div>
       <div className="absolute left-6 sm:left-10 top-8 text-night">
@@ -272,16 +292,14 @@ export function Stories() {
 export function VideoBlock() {
   return (
     <section className={`on-dark bg-night text-bone ${wrap} pb-24 sm:pb-32`}>
-      <div className="card bg-[#0b1f1d] aspect-[16/10] sm:aspect-[21/9] relative grid place-items-center">
-        <div className="absolute inset-0 bg-[radial-gradient(80%_80%_at_30%_50%,#1a3b37_0%,#0b1f1d_70%)]" aria-hidden="true" />
-        <div className="absolute inset-0 bg-ember/35 mix-blend-multiply" aria-hidden="true" />
-        <span className="absolute top-6 right-6 btn btn-ghost !min-h-10 !py-2 text-sm">Routine, full length</span>
-        <button type="button" className="relative display text-3xl sm:text-4xl flex items-center gap-3">
-          <span aria-hidden="true" className="inline-block border-y-[10px] border-y-transparent border-l-[16px] border-l-bone" />
-          Play
-        </button>
-        <p className="absolute left-6 bottom-6 sm:left-10 sm:bottom-8 h-lg display">Daily</p>
-        <p className="absolute right-6 bottom-6 text-xs text-bone/50 max-w-[14rem] text-right">Video slot: one full routine, start to finish.</p>
+      <div className="card bg-[#0b1f1d] aspect-[16/10] sm:aspect-[21/9] relative">
+        <YouTube id={YOUTUBE_IDS[0]} title="Meet Will">
+          <Photo media={MEDIA.thumbBand} sizes="100vw" />
+          <div className="absolute inset-0 bg-ember/40 mix-blend-multiply" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent" aria-hidden="true" />
+          <span className="absolute top-6 right-6 btn btn-ghost !min-h-10 !py-2 text-sm pointer-events-none">Watch</span>
+          <p className="absolute left-6 bottom-6 sm:left-10 sm:bottom-8 h-lg display">Daily</p>
+        </YouTube>
       </div>
     </section>
   );
