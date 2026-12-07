@@ -5,6 +5,8 @@ export const TED_TALK_URL = ""; // TODO: Will to send the link
 
 export const HERO = {
   headline: ["Take your body back.", "Ten minutes a day."],
+  wordmark: "Morales",
+  chip: "Omaha, Nebraska",
   sub: "A daily joint-by-joint practice from a normal guy who rebuilt his own body twice. No gym required. I'm no different than you.",
   primary: { label: "Get the free routine", href: "/free" },
   secondary: { label: "Read my story", href: "/story" },

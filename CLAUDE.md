@@ -40,40 +40,49 @@ hurts, with little time and maybe no gym.
 
 ## Brand DNA (locked)
 
-Mode: Modern Minimal Studio, warmed up. Cast iron and Omaha winter, with
-one amber accent (a fire, not clay).
+Reference: https://www.thegrind.nl (Webflow, GSAP ScrollTrigger, SplitText,
+Locomotive smooth scroll). Match its concept, structure, design and motion,
+recolored and reworded for Will. Borrow the craft, never clone the copy.
 
 Palette (CSS custom properties in app/globals.css):
 
-  --iron:    #1F2A33  Deep blue-gray. Cast iron kettlebell. Dark surfaces.
-  --chalk:   #E4E6E1  Cool pale gray. Gym chalk. Page background.
-  --ink:     #15191C  Body text on chalk. 15.1:1 on chalk.
-  --slate:   #5E6A71  Secondary text on chalk. 5.4:1 on chalk.
-  --amber:   #C9731B  Accent. Fire. Buttons and the kit line drawings.
-                      Ink text on amber 6.9:1. Amber on iron 4.6:1 (large
-                      text and UI only). Never amber text on chalk at body
-                      size (3.1:1).
-  --bone:    #F2F1EC  Text on iron. 13.6:1.
+  --bone:  #E7E6E2  Page background and text on dark.
+  --night: #041514  Near-black green. The hero, the dark section, cards.
+  --ember: #F2452F  The one hot accent: dots, progress, red sections.
+                    Swap this single token for the reference's #FA3139 if
+                    Will wants the exact red.
+  --ink:   #0D0D0D  Footer only.
 
 Type:
-  Display: Bricolage Grotesque (variable woff2, self-hosted in app/fonts, next/font/local), 600 to 800, tight
-  tracking, line height 0.95. Headlines, numbers, the kit labels.
-  Body: Instrument Sans (variable woff2, self-hosted, next/font/local), 400 and 500. Line length
-  under 70 characters.
+  Display: Anton (self-hosted, app/fonts/anton.woff2), the free stand-in
+  for Formula Condensed. Every headline uppercase, line height 0.88.
+  Body: Instrument Sans (self-hosted), 400 and 500.
 
-Signature motif: the kit. A stick, two balls, a yoga block, drawn as thin
-amber line illustrations (inline SVG in components/Kit.tsx). The kit
-section is the one bold moment on the home page. Everything else stays
-quiet. Section dividers are a single 2px amber rule with rounded end caps
-(the PVC pipe), used sparingly.
+Surfaces: every photo, video and panel is a rounded inset card (22px, 14px
+for small). A 14px frame around the hero and the final CTA. Film grain
+(SVG feTurbulence) fixed over the page at 9% plus a local pass on dark
+sections. Eyebrows are an ember dot and a short condensed label. Buttons
+are pills with an arrow that nudges right on hover.
 
-Layout: left aligned, editorial. Split hero (headline left, the kit
-panel right on desktop, stacked on phones). Varied section rhythm, no
-three-card rows. Rounded corners only on buttons and the kit panel
-(12px). No shadows.
+Motion (components/Smooth.tsx, Reveal.tsx, Loader.tsx, ZoomGrid.tsx):
+  Lenis smooth scroll driven by the GSAP ticker. Loader: the wordmark
+  rises from the bottom edge, holds, the screen wipes up. Hero: headline
+  lines rise from masks, then the quiz card and chips, once the loader
+  ends. Every headline on the page is a masked line reveal on enter.
+  Paragraphs and buttons fade up. Cards parallax by yPercent, scrubbed.
+  The zoom grid: a pinned stage where the centre card scales down from
+  full-stage into a 5 x 3 (phones 3 x 3) photo grid that staggers in.
+  Marquee band, CSS keyframes. Everything off under reduced motion, and
+  content is fully visible without JavaScript (the no-js class).
 
-Motion: one moment only, the hero headline rises once on load. Hover
-states on buttons. Everything respects prefers-reduced-motion.
+Page order (app/page.tsx): Loader, Hero (nav inside the frame, headline,
+3-step quiz, kit chip, wordmark bleeding off the bottom), statement "You
+don't need a gym", ZoomGrid "I'm no different than you", Stats (1 stick,
+2 balls, 10 minutes), Marquee "Use difficulty in your favor", dark rows
+(The routine, What I teach, The daily, Will), red BigWord "Consistency"
+with a photo collage and Follow, Stories, full-bleed video with PLAY,
+red WillStory with Read more, FAQ, closing line, final CTA with the quiz,
+footer with copy-email and back to top.
 
 ## Content
 
@@ -83,7 +92,9 @@ of spoken filler only. Facts stay exactly as Will said them.
 
 ## Seams (TODO, fill when Will sends them)
 
-- Hero video of Will doing the routine (components/Hero.tsx).
+- Hero video of Will doing the routine (components/Hero.tsx), the zoom
+  grid video and 14 photos (components/ZoomGrid.tsx), the collage photos
+  (Sections.tsx BigWord), the full routine video (VideoBlock).
 - Photos of Will: training, kettlebell, Kilimanjaro.
 - TED talk link (content/story.ts, TED_TALK_URL).
 - Kyle's name and photo, after his OK.
@@ -97,14 +108,17 @@ of spoken filler only. Facts stay exactly as Will said them.
 Netlify Forms, App Router pattern: the static definition in
 public/__forms.html (form "free-routine", honeypot "bot-field") is
 detected at deploy. The opt-in form on /free posts urlencoded data with
-form-name to /__forms.html. Field names: name, email. Keep them in sync
+form-name to /__forms.html. Field names: name, email, answers (the quiz choices). Keep them in sync
 in both places. After deploy, set the notification email to Will in the
 Netlify dashboard under Forms, and wire the routine video delivery
 (Resend) in a later session.
 
 ## Stack
 
-Next.js 16 App Router, TypeScript, Tailwind 4. Deploy target Netlify.
+Next.js 16 App Router, TypeScript, Tailwind 4, GSAP 3 (ScrollTrigger),
+Lenis. Deploy target Netlify. Note: next build prints a security upgrade
+nudge for 16.4.2 on first run and passes on retry; upgrade Next in its own
+PR when convenient.
 metadataBase comes from DEPLOY_PRIME_URL, then URL, then localhost.
 
 ## GitHub workflow

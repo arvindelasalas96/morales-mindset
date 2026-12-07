@@ -1,0 +1,94 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { KIT_ART } from "@/components/Kit";
+
+gsap.registerPlugin(ScrollTrigger);
+
+// The reference's signature move: one card fills the stage, then as you
+// scroll it shrinks into the middle of a photo grid that fades in around it.
+// Pinned, scrubbed. 3 columns on phones (9 tiles), 5 from sm (15 tiles).
+// Tiles are labeled seams until Will's photos arrive.
+const PHOTOS = 14;
+
+export default function ZoomGrid({ statement, caption }: { statement: string[]; caption: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>(".zoom-card");
+    const tiles = el.querySelectorAll<HTMLElement>(".zoom-tile");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      gsap.set(card, { scale: 1 });
+      gsap.set(tiles, { autoAlpha: 1 });
+      return;
+    }
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1px)", () => {
+      const scaleFrom = () => {
+        const stage = el.getBoundingClientRect();
+        const cell = (card as HTMLElement).getBoundingClientRect();
+        return Math.max(stage.width / cell.width, stage.height / cell.height) * 1.02;
+      };
+      gsap.set(card, { scale: scaleFrom });
+      gsap.set(tiles, { autoAlpha: 0, y: 40 });
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: el,
+          start: "center center",
+          end: "+=140%",
+          scrub: 1.2,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+      tl.to(card, { scale: 1, ease: "power2.inOut", duration: 1 }, 0).to(
+        tiles,
+        { autoAlpha: 1, y: 0, ease: "power2.out", duration: 0.6, stagger: { each: 0.03, from: "center" } },
+        0.35,
+      );
+    });
+    return () => mm.revert();
+  }, []);
+
+  return (
+    <div ref={ref} className="relative h-[min(100svh,56rem)] px-[var(--frame)] grid place-items-center overflow-hidden">
+      <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-4 w-full max-w-6xl">
+        <div
+          className="zoom-card on-dark card bg-night text-bone aspect-[4/5] grid place-items-center origin-center relative [order:var(--om)] sm:[order:var(--o)] [container-type:inline-size]"
+          style={{ ["--om" as string]: 4, ["--o" as string]: 7 }}
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_30%,#173633_0%,#041514_70%)]" aria-hidden="true" />
+          <div className="grain-local" aria-hidden="true" />
+          <p className="relative display text-center leading-[0.9] px-[6cqw] text-[17cqw]">
+            {statement.map((l) => (
+              <span key={l} className="block">
+                {l}
+              </span>
+            ))}
+          </p>
+          <p className="absolute bottom-[4cqw] inset-x-2 text-[4cqw] text-bone/40 text-center">{caption}</p>
+        </div>
+        {Array.from({ length: PHOTOS }).map((_, k) => {
+          const Art = KIT_ART[k % KIT_ART.length];
+          const mobileOrder = k < 4 ? k : k + 1;
+          const smOrder = k < 7 ? k : k + 1;
+          return (
+            <div
+              key={k}
+              className={`zoom-tile card-sm seam seam-light aspect-[4/5] overflow-hidden relative text-night/50 [order:var(--om)] sm:[order:var(--o)] ${k >= 8 ? "max-sm:hidden!" : ""}`}
+              style={{ ["--om" as string]: mobileOrder, ["--o" as string]: smOrder }}
+            >
+              <Art className="w-2/3 h-auto opacity-60" />
+              <span className="absolute bottom-2 text-[10px]">Photo {k + 1}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

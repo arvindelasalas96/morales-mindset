@@ -1,5 +1,12 @@
 // The kit. Will's signature idea: a five dollar gym.
 
+// Three stat cards, like the reference's 600+ / 2100+ / 200+ row.
+export const STATS = [
+  { big: "1", small: "stick", note: "A five dollar PVC pipe. The greatest investment I ever made." },
+  { big: "2", small: "balls", note: "Tennis balls. Or the two dollar ones from Dollar General." },
+  { big: "10", small: "minutes", note: "Every joint, every day. Same 24 hours as everyone else." },
+];
+
 export const KIT = {
   heading: "A stick, two balls, and a yoga block",
   lead: "A PVC pipe is five dollars. The greatest investment I ever made.",

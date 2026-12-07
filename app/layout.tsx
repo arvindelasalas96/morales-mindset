@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import Nav from "@/components/Nav";
+import Smooth from "@/components/Smooth";
+import Loader from "@/components/Loader";
 import Footer from "@/components/Footer";
 import { SITE_NAME, SITE_TAGLINE } from "@/content/links";
+import { HERO } from "@/content/story";
 
-// Self-hosted variable fonts (SIL Open Font License), subset to Latin.
-const bricolage = localFont({
-  src: "./fonts/bricolage-grotesque.woff2",
-  variable: "--font-bricolage",
+// Self-hosted fonts (SIL Open Font License), Latin subset.
+const anton = localFont({
+  src: "./fonts/anton.woff2",
+  variable: "--font-anton",
   display: "swap",
-  weight: "200 800",
+  weight: "400",
 });
 
 const instrument = localFont({
@@ -20,8 +22,10 @@ const instrument = localFont({
   weight: "400 700",
 });
 
-const base =
-  process.env.DEPLOY_PRIME_URL || process.env.URL || "http://localhost:3000";
+const base = process.env.DEPLOY_PRIME_URL || process.env.URL || "http://localhost:3000";
+
+const description =
+  "A daily joint-by-joint mobility practice from Will Morales. No gym required. Start with one free routine.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(base),
@@ -29,29 +33,23 @@ export const metadata: Metadata = {
     default: `${SITE_NAME}: ${SITE_TAGLINE}`,
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "A daily joint-by-joint mobility practice from Will Morales. No gym required. Start with one free routine.",
-  openGraph: {
-    title: `${SITE_NAME}: ${SITE_TAGLINE}`,
-    description:
-      "A daily joint-by-joint mobility practice from Will Morales. No gym required. Start with one free routine.",
-    type: "website",
-  },
+  description,
+  openGraph: { title: `${SITE_NAME}: ${SITE_TAGLINE}`, description, type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${instrument.variable}`}>
-      <body className="min-h-dvh flex flex-col">
+    <html lang="en" className={`${anton.variable} ${instrument.variable} no-js`}>
+      <body id="top" className="min-h-dvh flex flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-amber focus:text-ink focus:px-4 focus:py-2 focus:rounded-full"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[90] focus:bg-ember focus:text-bone focus:px-4 focus:py-2 focus:rounded-full"
         >
           Skip to content
         </a>
-        <Nav />
+        <Loader word={HERO.wordmark} />
+        <Smooth />
+        <div className="grain" aria-hidden="true" />
         <main id="main" className="flex-1">
           {children}
         </main>
