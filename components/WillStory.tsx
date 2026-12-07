@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Lines, Eyebrow, Parallax } from "@/components/Reveal";
 import Arrow from "@/components/Arrow";
 import { STORY_LONG } from "@/content/story";
+import Photo from "@/components/Photo";
+import { MEDIA } from "@/content/media";
 
 // The red "name" section: a photo card over the giant name, a short teaser
 // right, and Read more that opens the full story in place, as the reference does.
@@ -20,8 +22,8 @@ export default function WillStory() {
       </Parallax>
       <div className="relative grid gap-10 lg:grid-cols-2 lg:gap-16 items-start">
         <Parallax y={-10}>
-          <div className="card seam aspect-[4/5] max-w-md">
-            <span className="text-xs">Photo: Will</span>
+          <div className="card bg-night aspect-[4/5] max-w-md relative">
+            <Photo media={MEDIA.camp} />
           </div>
         </Parallax>
         <div className="lg:pt-10">

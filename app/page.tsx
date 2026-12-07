@@ -20,7 +20,7 @@ export default function Home() {
           <p className="mx-auto text-night/80">{KIT.body[0]}</p>
         </Fade>
       </section>
-      <ZoomGrid statement={["I'm no", "different", "than you"]} caption="Video slot: Will, training" />
+      <ZoomGrid statement={["I'm no", "different", "than you"]} caption="Omaha, Nebraska" />
 
       <Stats />
 

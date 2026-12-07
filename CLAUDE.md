@@ -90,12 +90,23 @@ All copy lives in content/*.ts, transcribed from Will's WhatsApp voice
 notes of 2026-12-04. Edit copy there, not in components. Light cleanup
 of spoken filler only. Facts stay exactly as Will said them.
 
+## Media
+
+public/media holds placeholders pulled from Will's old site
+(moralesmindset.com, "Strength and Skill by Will") on 2026-12-08, captured
+through the browser at about 1270px and saved as WebP, plus his logo keyed
+to transparency and an OG image. content/media.ts maps them. Replace each
+with Will's originals when he sends them (the originals are larger). The
+four YouTube videos from the old site are lite embeds (components/YouTube.tsx).
+The camp photo shows Will's daughter; it was public on his old site, but
+confirm with Will before launch.
+
 ## Seams (TODO, fill when Will sends them)
 
-- Hero video of Will doing the routine (components/Hero.tsx), the zoom
-  grid video and 14 photos (components/ZoomGrid.tsx), the collage photos
-  (Sections.tsx BigWord), the full routine video (VideoBlock).
-- Photos of Will: training, kettlebell, Kilimanjaro.
+- Hero video of Will doing the routine (components/Hero.tsx): today the
+  intro video's poster frame sits there with a slow push in. The old site's
+  intro.mp4 (1.8 MB, 45 s) can replace it once it can be fetched.
+- Original, full-size photos (the current ones are browser captures).
 - TED talk link (content/story.ts, TED_TALK_URL).
 - Kyle's name and photo, after his OK.
 - Stripe checkout links (content/membership.ts, CHECKOUT_MONTHLY,

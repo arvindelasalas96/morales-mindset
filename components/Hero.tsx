@@ -6,6 +6,8 @@ import Nav from "@/components/Nav";
 import Quiz from "@/components/Quiz";
 import { HERO } from "@/content/story";
 import { KIT_ART } from "@/components/Kit";
+import Photo from "@/components/Photo";
+import { MEDIA } from "@/content/media";
 
 // The hero: one inset rounded card filling the viewport, the video behind,
 // the nav inside the frame, the headline bottom left, the quiz card under it,
@@ -56,13 +58,12 @@ export default function Hero() {
   return (
     <section ref={ref} className="p-[var(--frame)] pb-0">
       <div className="on-dark card bg-night text-bone min-h-[calc(100svh-var(--frame))] relative isolate">
-        {/* Video seam. Will's routine video goes here: muted, looping, no controls. */}
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_70%_20%,#163431_0%,#041514_60%)]" aria-hidden="true" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/85 via-night/20 to-night/40" aria-hidden="true" />
+        {/* Poster from Will's intro video. Swap for the muted looping video once Will sends it. */}
+        <div className="absolute inset-0 -z-10 hero-bg" aria-hidden="true">
+          <Photo media={MEDIA.poster} priority sizes="100vw" className="object-[50%_30%]" />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/90 via-night/45 to-night/30" aria-hidden="true" />
         <div className="grain-local" aria-hidden="true" />
-        <p className="absolute right-6 bottom-6 sm:right-10 sm:top-28 sm:bottom-auto z-10 text-xs text-bone/45 max-w-[12rem] text-right">
-          Hero video slot: Will doing the routine, phone footage, muted loop.
-        </p>
 
         <Nav overlay />
 

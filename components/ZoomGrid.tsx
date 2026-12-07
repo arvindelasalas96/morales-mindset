@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { KIT_ART } from "@/components/Kit";
+import Photo from "@/components/Photo";
+import { MEDIA, GRID_PHOTOS } from "@/content/media";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,7 +63,8 @@ export default function ZoomGrid({ statement, caption }: { statement: string[]; 
           className="zoom-card on-dark card bg-night text-bone aspect-[4/5] grid place-items-center origin-center relative [order:var(--om)] sm:[order:var(--o)] [container-type:inline-size]"
           style={{ ["--om" as string]: 4, ["--o" as string]: 7 }}
         >
-          <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_30%,#173633_0%,#041514_70%)]" aria-hidden="true" />
+          <Photo media={MEDIA.handstand} sizes="100vw" className="opacity-80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/30 to-night/40" aria-hidden="true" />
           <div className="grain-local" aria-hidden="true" />
           <p className="relative display text-center leading-[0.9] px-[6cqw] text-[17cqw]">
             {statement.map((l) => (
@@ -71,20 +73,19 @@ export default function ZoomGrid({ statement, caption }: { statement: string[]; 
               </span>
             ))}
           </p>
-          <p className="absolute bottom-[4cqw] inset-x-2 text-[4cqw] text-bone/40 text-center">{caption}</p>
+          <p className="absolute bottom-[4cqw] inset-x-2 text-[3.5cqw] text-bone/50 text-center">{caption}</p>
         </div>
         {Array.from({ length: PHOTOS }).map((_, k) => {
-          const Art = KIT_ART[k % KIT_ART.length];
+          const photo = GRID_PHOTOS[k];
           const mobileOrder = k < 4 ? k : k + 1;
           const smOrder = k < 7 ? k : k + 1;
           return (
             <div
               key={k}
-              className={`zoom-tile card-sm seam seam-light aspect-[4/5] overflow-hidden relative text-night/50 [order:var(--om)] sm:[order:var(--o)] ${k >= 8 ? "max-sm:hidden!" : ""}`}
+              className={`zoom-tile card-sm bg-night/10 aspect-[4/5] overflow-hidden relative [order:var(--om)] sm:[order:var(--o)] ${k >= 8 ? "max-sm:hidden!" : ""}`}
               style={{ ["--om" as string]: mobileOrder, ["--o" as string]: smOrder }}
             >
-              <Art className="w-2/3 h-auto opacity-60" />
-              <span className="absolute bottom-2 text-[10px]">Photo {k + 1}</span>
+              <Photo media={photo} sizes="(min-width: 640px) 20vw, 33vw" />
             </div>
           );
         })}
