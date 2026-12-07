@@ -2,12 +2,21 @@
 
 import { useState } from "react";
 import { FREE } from "@/content/membership";
+import Arrow from "@/components/Arrow";
 
 type State = "idle" | "sending" | "done" | "error";
 
 // Netlify Forms. The static definition lives in public/__forms.html.
-// Field names (name, email) must match it.
-export default function FreeForm({ compact = false }: { compact?: boolean }) {
+// Field names (name, email, answers) must match it.
+export default function FreeForm({
+  compact = false,
+  dark = false,
+  extra = {},
+}: {
+  compact?: boolean;
+  dark?: boolean;
+  extra?: Record<string, string>;
+}) {
   const [state, setState] = useState<State>("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -16,9 +25,7 @@ export default function FreeForm({ compact = false }: { compact?: boolean }) {
     const data = new FormData(form);
     data.set("form-name", "free-routine");
     setState("sending");
-    const isLocal =
-      typeof window !== "undefined" &&
-      /localhost|127\.0\.0\.1/.test(window.location.hostname);
+    const isLocal = typeof window !== "undefined" && /localhost|127\.0\.0\.1/.test(window.location.hostname);
     try {
       if (isLocal) {
         console.log("free-routine", Object.fromEntries(data.entries()));
@@ -45,34 +52,30 @@ export default function FreeForm({ compact = false }: { compact?: boolean }) {
     );
   }
 
+  const field = dark ? "" : "border-night/30 text-night placeholder:text-night/50";
+
   return (
     <form
       onSubmit={onSubmit}
       name="free-routine"
       method="POST"
       data-netlify="true"
-      className={compact ? "grid gap-3 sm:grid-cols-[1fr_1fr_auto]" : "grid gap-4 max-w-md"}
+      className={compact ? "grid gap-3 sm:grid-cols-[1fr_1.2fr_auto]" : "grid gap-3 max-w-md"}
     >
       <input type="hidden" name="form-name" value="free-routine" />
+      {Object.entries(extra).map(([k, v]) => (
+        <input key={k} type="hidden" name={k} value={v} />
+      ))}
       <p className="hidden">
         <label>
           Leave this empty <input name="bot-field" />
         </label>
       </p>
-      <label className="grid gap-1.5">
-        <span className="text-sm font-medium">First name</span>
-        <input name="name" required autoComplete="given-name" />
-      </label>
-      <label className="grid gap-1.5">
-        <span className="text-sm font-medium">Email</span>
-        <input name="email" type="email" required autoComplete="email" />
-      </label>
-      <button
-        type="submit"
-        disabled={state === "sending"}
-        className={`btn btn-amber ${compact ? "self-end" : "justify-self-start"}`}
-      >
+      <input name="name" required autoComplete="given-name" placeholder="First name" aria-label="First name" className={field} />
+      <input name="email" type="email" required autoComplete="email" placeholder="Email" aria-label="Email" className={field} />
+      <button type="submit" disabled={state === "sending"} className={`btn ${dark ? "btn-bone" : "btn-night"}`}>
         {state === "sending" ? "Sending" : FREE.button}
+        <Arrow />
       </button>
       {state === "error" && (
         <p role="alert" className="text-sm sm:col-span-3">

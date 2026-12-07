@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Nav from "@/components/Nav";
 import Link from "next/link";
 import { STORY_LONG, TED_TALK_URL } from "@/content/story";
 import { CREDENTIALS } from "@/content/credentials";
@@ -10,41 +11,44 @@ export const metadata: Metadata = {
 
 export default function StoryPage() {
   return (
+    <>
+    <Nav />
     <article className="mx-auto max-w-6xl px-5 sm:px-8 pt-12 sm:pt-20">
-      <div className="pipe" />
-      <h1 className="mt-6 text-4xl sm:text-6xl font-extrabold max-w-3xl">
+      <span className="eyebrow is-in">Morales Mindset</span>
+      <h1 className="mt-6 h-xl  max-w-3xl">
         Use difficulty in your favor.
       </h1>
-      <p className="mt-4 text-slate">Will Morales, Omaha, Nebraska. In his own words.</p>
+      <p className="mt-4 text-night/60">Will Morales, Omaha, Nebraska. In his own words.</p>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_18rem]">
-        <div className="space-y-6 text-lg text-ink/90">
+        <div className="space-y-6 text-lg text-night/90">
           {STORY_LONG.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
           {TED_TALK_URL ? (
-            <a href={TED_TALK_URL} className="btn btn-ink" rel="noopener" target="_blank">
+            <a href={TED_TALK_URL} className="btn btn-night" rel="noopener" target="_blank">
               Watch the TED talk
             </a>
           ) : (
-            <div className="seam rounded-xl py-8 max-w-md">TED talk embed goes here once Will sends the link.</div>
+            <div className="seam card py-8 max-w-md">TED talk embed goes here once Will sends the link.</div>
           )}
         </div>
         <aside className="lg:sticky lg:top-24 self-start">
-          <div className="seam aspect-[4/5] rounded-xl bg-ink/5 mb-6">
+          <div className="seam aspect-[4/5] card bg-ink/5 mb-6">
             Photo of Will. Training, kettlebell, or the mountain.
           </div>
-          <p className="text-sm text-slate mb-2">Earned, not learned</p>
-          <ul className="space-y-1.5 text-sm text-ink/80">
+          <p className="text-sm text-night/60 mb-2">Earned, not learned</p>
+          <ul className="space-y-1.5 text-sm text-night/80">
             {CREDENTIALS.map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
-          <Link href="/free" className="btn btn-amber mt-8">
+          <Link href="/free" className="btn btn-ember mt-8">
             Get the free routine
           </Link>
         </aside>
       </div>
     </article>
+    </>
   );
 }

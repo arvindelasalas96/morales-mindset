@@ -7,7 +7,7 @@ export const COACHING_APPLY_URL = ""; // TODO: application form
 export const FREE = {
   heading: "Start with one routine, free",
   body: "The full daily routine, exactly as I do it. Ten minutes. Tell me where to send it.",
-  button: "Send me the routine",
+  button: "Send it",
   afterSubmit: "Check your inbox. The routine is on its way. See you tomorrow, brother.",
 };
 
