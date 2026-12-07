@@ -1,0 +1,7 @@
+# Netlify build settings. The publish directory is left to Netlify's
+# Next.js runtime, which detects it automatically.
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "24"
