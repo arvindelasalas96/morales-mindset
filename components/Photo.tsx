@@ -2,12 +2,12 @@ import Image from "next/image";
 
 type Media = { src: string; alt: string; w: number; h: number };
 
-// A photo filling its card. object-cover, lazy by default, priority for the hero.
+// A photo filling its card. Served as the WebP we already sized, not
+// through the image optimizer (it timed out on first hits on Netlify).
 export default function Photo({
   media,
   className = "",
   priority = false,
-  sizes = "(min-width: 1024px) 50vw, 100vw",
 }: {
   media: Media;
   className?: string;
@@ -21,7 +21,7 @@ export default function Photo({
       width={media.w}
       height={media.h}
       priority={priority}
-      sizes={sizes}
+      unoptimized
       className={`absolute inset-0 h-full w-full object-cover ${className}`}
     />
   );

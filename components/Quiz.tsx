@@ -27,7 +27,7 @@ export default function Quiz({ className = "" }: { className?: string }) {
   }
 
   return (
-    <div className={`on-dark card bg-night text-bone p-5 sm:p-6 ${className}`}>
+    <div className={`on-dark card bg-bone/[0.06] border border-bone/15 text-bone p-5 sm:p-6 ${className}`}>
       <div className="flex items-center gap-4">
         <span className="text-ember text-sm font-medium">
           {QUIZ.stepLabel} {Math.min(step + 1, total)}/{total}

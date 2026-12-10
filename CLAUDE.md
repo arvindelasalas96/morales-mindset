@@ -8,9 +8,10 @@ twice (16 broken vertebrae at 23, prostate cancer at 36) with almost no
 equipment. Side project, run by Will, built and maintained by Arvin De las
 Alas. Hosted on Arvin's GitHub and Netlify. All edits run through Arvin.
 
-Routes: / (home), /story, /free (free routine opt-in), /membership,
-/members (login stub until the portal ships). No other routes. Do not add
-pages that were not asked for.
+Routes: / (home, seven beats), /free (the clean landing page: hero with
+the quiz, then the form), /membership (price, the week card, scholarship,
+coaching, FAQ), /story (the long story, TEDx, credentials). No /members
+until the portal exists. No other routes.
 
 ## Hard rules
 
@@ -40,9 +41,13 @@ hurts, with little time and maybe no gym.
 
 ## Brand DNA (locked)
 
-Reference: https://www.thegrind.nl (Webflow, GSAP ScrollTrigger, SplitText,
-Locomotive smooth scroll). Match its concept, structure, design and motion,
-recolored and reworded for Will. Borrow the craft, never clone the copy.
+Reference, loosely: thegrind.nl for the inset dark hero card and photo
+cards, arvindelasalas.co for the floating pill nav, the tag pills around
+the headline, the before/after card and the word-fill statement. The page
+is light (bone) most of the way; night only for the hero, the ten-minutes
+section and the close. Ember only on dots, numbers and one button. No red
+slabs, no giant wordmarks, no marquee, no icons, no loader, no smooth
+scroll library: native scroll with reveals.
 
 Palette (CSS custom properties in app/globals.css):
 
@@ -74,27 +79,20 @@ for small). A 14px frame around the hero and the final CTA. Film grain
 sections. Eyebrows are an ember dot and a short condensed label. Buttons
 are pills with an arrow that nudges right on hover.
 
-Motion (components/Smooth.tsx, Reveal.tsx, Loader.tsx, ZoomGrid.tsx):
-  Lenis smooth scroll driven by the GSAP ticker. Loader: the wordmark
-  rises from the bottom edge, holds, the screen wipes up. Hero: headline
-  lines rise from masks, then the quiz card and chips, once the loader
-  ends. Every headline on the page is a masked line reveal on enter.
-  Paragraphs and buttons fade up. Cards parallax by yPercent, scrubbed.
-  The zoom grid: a pinned stage where the centre card scales down from
-  full-stage into a 5 x 3 (phones 3 x 3) photo grid that staggers in.
-  Marquee band, CSS keyframes. Everything off under reduced motion, and
-  content is fully visible without JavaScript (the no-js class).
+Motion (components/Reveal.tsx, Counter.tsx, WordFill.tsx, Nav.tsx):
+  Native scroll. Hero lines rise once on load. Headlines are masked line
+  reveals on enter, paragraphs fade up, cards parallax a few percent.
+  Counters count up once. The insight statement fills word by word on
+  scroll. The pill nav shrinks past 80px. Tag pills bob. Everything off
+  under reduced motion; everything visible without JavaScript.
 
-Page order (app/page.tsx), which follows the sale: Loader, split Hero
-(insight, claim, proof line, one ask, the 3-question quiz: what do you
-want back, what is in the way, ten minutes), dark rows (the insight "How
-do you have pain if you have full range of motion", What I teach, The
-daily with the price card, Will with his bio), Receipts (numbers only),
-"You don't need a gym, you need a stick", ZoomGrid "The world is your
-gym", Stats (1 stick, 2 balls, 10 minutes), Marquee, Stories (the
-friend), TEDx video block, red WillStory with Read more, red
-"Consistency is freedom" collage with Follow, FAQ, final CTA with the
-quiz, footer.
+Page order (app/page.tsx), seven beats, one ask: Hero (tag pills, the
+insight, claim, proof line, one button, the 3-question quiz), trust strip
+(text only), Insight with word fill, Before/After card with counters,
+Ten minutes (a week inside the daily, then the $5 kit cards), photo wall
+(three columns, different speeds), one story, Close (form plus what
+happens after, "there is no step four"). A sticky "free routine" bar on
+phones once the hero is past.
 
 ## Content
 
@@ -133,6 +131,9 @@ confirm with Will before launch.
 
 ## Forms
 
+Photos are served as the WebPs in public/media with next/image
+unoptimized, because Netlify's image optimizer timed out on first hits.
+
 Netlify Forms, App Router pattern: the static definition in
 public/__forms.html (form "free-routine", honeypot "bot-field") is
 detected at deploy. The opt-in form on /free posts urlencoded data with
@@ -143,8 +144,10 @@ Netlify dashboard under Forms, and wire the routine video delivery
 
 ## Stack
 
-Next.js 16 App Router, TypeScript, Tailwind 4, GSAP 3 (ScrollTrigger),
-Lenis. Deploy target Netlify. Note: next build prints a security upgrade
+Next.js 16 App Router, TypeScript, Tailwind 4, GSAP 3 (ScrollTrigger).
+No Lenis. Plain CSS classes in globals.css (.btn, .card) are unlayered
+and beat Tailwind utilities, so wrap an element in a span to hide it
+responsively rather than adding md:hidden to a .btn. Deploy target Netlify. Note: next build prints a security upgrade
 nudge for 16.4.2 on first run and passes on retry; upgrade Next in its own
 PR when convenient.
 metadataBase comes from DEPLOY_PRIME_URL, then URL, then localhost.

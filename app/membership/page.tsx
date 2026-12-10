@@ -1,110 +1,99 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
 import Link from "next/link";
-import {
-  MEMBERSHIP,
-  COACHING,
-  CHECKOUT_MONTHLY,
-  CHECKOUT_YEARLY,
-  COACHING_APPLY_URL,
-} from "@/content/membership";
-import { NOT_THIS, TEACHES } from "@/content/routine";
+import Faq from "@/components/Faq";
+import Arrow from "@/components/Arrow";
+import { Lines, Fade, Eyebrow } from "@/components/Reveal";
+import { MEMBERSHIP, COACHING, CHECKOUT_MONTHLY, CHECKOUT_YEARLY, COACHING_APPLY_URL, WEEK, NOT_FOR_YOU } from "@/content/membership";
+import { TEACHES, NOT_THIS } from "@/content/routine";
 
 export const metadata: Metadata = {
-  title: "Membership",
-  description: "Do the daily routine with Will, every day. A lifestyle, not a fix.",
+  title: "The daily",
+  description: "Do the ten-minute routine with Will every day. A lifestyle, not a fix.",
 };
 
 export default function MembershipPage() {
-  // Until Stripe links are set, both buttons send people to the free routine.
+  // Until Stripe links are set, the buttons send people to the free routine.
   const monthlyHref = CHECKOUT_MONTHLY || "/free";
   const yearlyHref = CHECKOUT_YEARLY || "/free";
   const applyHref = COACHING_APPLY_URL || "/free";
 
   return (
     <>
-    <Nav />
-    <>
-      <section className="mx-auto max-w-6xl px-5 sm:px-8 pt-12 sm:pt-20">
-        <span className="eyebrow is-in">Morales Mindset</span>
-        <h1 className="mt-6 h-xl  max-w-3xl">{MEMBERSHIP.heading}</h1>
-        <p className="mt-5 text-lg text-night/85">{MEMBERSHIP.body}</p>
-
-        <div className="mt-12 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-          <ul className="space-y-3 text-lg text-night/90">
-            {MEMBERSHIP.includes.map((i) => (
-              <li key={i} className="flex gap-3">
-                <span aria-hidden="true" className="mt-3 h-1.5 w-5 rounded-full bg-ember shrink-0" />
-                {i}
-              </li>
-            ))}
-          </ul>
-          <div className="on-dark bg-night text-bone card p-7 sm:p-9">
-            <p className="text-bone/70">{MEMBERSHIP.name}</p>
-            <p className="display mt-2 text-6xl ">
-              ${MEMBERSHIP.monthly}
-              <span className="text-xl  text-bone/70"> a month</span>
+      <section className="px-6 sm:px-10 pt-32 sm:pt-40 pb-16 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div>
+          <Eyebrow>The daily</Eyebrow>
+          <Lines as="h1" className="h-xl mt-4 max-w-2xl" lines={[MEMBERSHIP.heading]} />
+          <Fade className="mt-6 space-y-4 text-night/85">
+            <p>{MEMBERSHIP.body}</p>
+            <p>{MEMBERSHIP.body2}</p>
+            <p className="font-medium">{NOT_FOR_YOU}</p>
+          </Fade>
+          <Fade className="mt-8">
+            <p className="text-night/70">
+              <span className="num text-ember text-3xl">${MEMBERSHIP.monthly}</span> a month, or ${MEMBERSHIP.yearly} a year.
             </p>
-            <div className="mt-6 grid gap-3">
-              <Link href={monthlyHref} className="btn btn-ember justify-center">
-                {MEMBERSHIP.button}, monthly
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link href={monthlyHref} className="btn btn-night">
+                {MEMBERSHIP.button}
+                <Arrow />
               </Link>
-              <Link href={yearlyHref} className="btn btn-ghost justify-center">
-                ${MEMBERSHIP.yearly} a year, two months free
+              <Link href={yearlyHref} className="btn btn-ghost-dark">
+                Pay yearly, two months free
               </Link>
             </div>
-            {!CHECKOUT_MONTHLY && (
-              <p className="mt-4 text-xs text-bone/60">
-                Checkout opens soon. Until then, start with the free routine.
-              </p>
-            )}
-            <ul className="mt-8 space-y-1 text-bone/70 text-sm">
-              {NOT_THIS.map((n) => (
-                <li key={n}>{n}</li>
+            {!CHECKOUT_MONTHLY && <p className="mt-3 text-xs text-night/55">Checkout opens soon. Until then, start with the free routine.</p>}
+          </Fade>
+        </div>
+        <Fade>
+          <div className="card bg-night text-bone p-6 sm:p-8 on-dark">
+            <p className="text-sm text-bone/60">A week inside the daily</p>
+            <ol className="mt-4">
+              {WEEK.map((d) => (
+                <li key={d.day} className="flex items-baseline gap-5 py-3 border-t border-bone/10 first:border-0">
+                  <span className="num text-ember w-10 text-lg">{d.day}</span>
+                  <span className="text-bone/90">{d.focus}</span>
+                </li>
               ))}
-            </ul>
+            </ol>
+            <p className="mt-5 text-xs text-bone/50">{NOT_THIS.slice(0, 3).join(". ")}.</p>
           </div>
+        </Fade>
+      </section>
+
+      <section className="px-6 sm:px-10 py-16 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16 border-t border-night/10">
+        <div>
+          <Eyebrow>What I teach</Eyebrow>
+          <Lines as="h2" className="h-lg mt-4" lines={[TEACHES.heading]} />
+        </div>
+        <Fade className="space-y-4 text-night/85">
+          <p>{TEACHES.prose}</p>
+          <p className="text-night/65">{TEACHES.closer}</p>
+        </Fade>
+      </section>
+
+      <section className="px-6 sm:px-10 py-16 grid gap-10 lg:grid-cols-2 lg:gap-16 border-t border-night/10">
+        <div>
+          <Lines as="h2" className="h-md" lines={[MEMBERSHIP.scholarship.heading]} />
+          <Fade className="mt-4 text-night/85">
+            <p>{MEMBERSHIP.scholarship.body}</p>
+          </Fade>
+          <a href={MEMBERSHIP.scholarship.href || "/free"} className="btn btn-ghost-dark mt-6">
+            {MEMBERSHIP.scholarship.button}
+          </a>
+        </div>
+        <div>
+          <Lines as="h2" className="h-md" lines={[COACHING.heading]} />
+          <Fade className="mt-4 text-night/85">
+            <p>{COACHING.body}</p>
+          </Fade>
+          <Link href={applyHref} className="btn btn-night mt-6">
+            {COACHING.button}
+            <Arrow />
+          </Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 sm:px-8 py-20 sm:py-28 grid gap-10 lg:grid-cols-[1fr_1.2fr]">
-        <div>
-          <span className="eyebrow is-in">Morales Mindset</span>
-          <h2 className="mt-6 h-lg ">{TEACHES.heading}</h2>
-          <p className="mt-4 text-xl font-medium">{TEACHES.lead}</p>
-        </div>
-        <div>
-          <ul className="space-y-2 text-night/90">
-            {TEACHES.items.map((i) => (
-              <li key={i} className="flex gap-3">
-                <span aria-hidden="true" className="mt-2.5 h-1.5 w-4 rounded-full bg-ember shrink-0" />
-                {i}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-night/60">{TEACHES.closer}</p>
-        </div>
-      </section>
-
-      <section className="bg-night/5 py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 grid gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="h-md ">{MEMBERSHIP.scholarship.heading}</h2>
-            <p className="mt-4 text-night/85">{MEMBERSHIP.scholarship.body}</p>
-            <a href={MEMBERSHIP.scholarship.href || "/free"} className="btn btn-ghost-dark mt-6">
-              {MEMBERSHIP.scholarship.button}
-            </a>
-          </div>
-          <div>
-            <h2 className="h-md ">{COACHING.heading}</h2>
-            <p className="mt-4 text-night/85">{COACHING.body}</p>
-            <Link href={applyHref} className="btn btn-night mt-6">
-              {COACHING.button}
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
+      <Faq />
     </>
   );
 }

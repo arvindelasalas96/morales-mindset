@@ -21,16 +21,7 @@
 
 html {
   scrollbar-gutter: stable;
-}
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -262,29 +253,7 @@ p {
   }
 }
 
-/* Hero background: a slow push in, once */
-@keyframes push {
-  from { transform: scale(1.08); }
-  to { transform: scale(1); }
-}
-.hero-bg {
-  animation: push 6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  transform-origin: 50% 30%;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-bg { animation: none; }
-}
 
-/* Loader */
-.loader {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  background: var(--night);
-  display: grid;
-  place-items: end start;
-  overflow: hidden;
-}
 
 /* Forms */
 input,
@@ -335,4 +304,72 @@ details[open] .plus {
   .eyebrow::before {
     transform: scale(1) !important;
   }
+}
+
+/* Floating pill nav, from arvindelasalas.co: fixed, frosted, shrinks on scroll */
+.pillnav {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: min(1120px, calc(100% - 2rem));
+  border-radius: 100px;
+  background: rgb(231 230 226 / 0.86);
+  color: var(--night);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5), 0 10px 30px -14px rgb(4 21 20 / 0.35), 0 2px 6px -3px rgb(4 21 20 / 0.12);
+  padding: 10px 14px 10px 22px;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), padding 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pillnav.is-scrolled {
+  width: min(820px, calc(100% - 2rem));
+  padding: 8px 10px 8px 18px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillnav { transition: none; }
+}
+
+/* Tag pills around the headline, a gentle bob */
+.tag {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: rgb(231 230 226 / 0.12);
+  color: var(--bone);
+  border: 1px solid rgb(231 230 226 / 0.25);
+  animation: bob 5s ease-in-out infinite;
+}
+.tag:nth-child(2) { animation-delay: 1.2s; }
+.tag:nth-child(3) { animation-delay: 2.4s; }
+.tag:nth-child(4) { animation-delay: 3.6s; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tag { animation: none; }
+}
+
+/* Word fill: each word starts faint and fills in on scroll */
+.wordfill span {
+  opacity: 0.18;
+  transition: opacity 120ms linear;
+}
+.no-js .wordfill span,
+.wordfill.is-done span { opacity: 1; }
+
+/* Hairline FAQ */
+.hairline > li + li { border-top: 1px solid rgb(4 21 20 / 0.12); }
+
+/* Mobile sticky bar */
+.mobilebar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 45;
 }
