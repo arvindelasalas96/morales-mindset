@@ -375,3 +375,66 @@ details[open] .plus {
   bottom: 12px;
   z-index: 45;
 }
+
+/* Hero stage: pinned while the dissolve plays. Default (no JS, reduced
+   motion) is a plain full-height photo with every line visible. */
+.hero-stage { position: relative; }
+.hero-pin {
+  position: relative;
+  min-height: calc(100svh - 2 * var(--frame));
+  overflow: hidden;
+  border-radius: 22px;
+}
+.hero-stage[data-motion="on"] { height: 300vh; }
+.hero-stage[data-motion="on"] .hero-pin {
+  position: sticky;
+  top: var(--frame);
+  height: calc(100svh - 2 * var(--frame));
+}
+.hero-scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(4 21 20 / 0.25) 0%, rgb(4 21 20 / 0) 30%, rgb(4 21 20 / 0) 45%, rgb(4 21 20 / 0.88) 100%);
+}
+.hero-copy {
+  position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.75rem; max-width: 46rem;
+}
+.hero-q {
+  margin-top: 0.9rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  max-width: 34rem;
+  min-height: 3.2em;
+}
+.hero-q .pending { opacity: 0.22; }
+.hero-card {
+  position: absolute; right: 1.5rem; top: 1.5rem; width: min(360px, calc(100% - 3rem));
+  will-change: transform;
+}
+.hero-card .card { background: rgb(4 21 20 / 0.78); backdrop-filter: blur(8px); }
+.hero-hint {
+  position: absolute; left: 0; right: 0; bottom: 0.9rem; text-align: center;
+  font-size: 0.75rem; color: rgb(231 230 226 / 0.5); transition: opacity 0.3s;
+}
+/* Without motion: the card and the hint are normal flow, the question is static */
+.hero-stage:not([data-motion="on"]) .hero-hint { display: none; }
+.hero-stage:not([data-motion="on"]) .hero-q::after { content: "How do you have pain if you have full range of motion?"; }
+@media (min-width: 640px) {
+  .hero-copy { left: 2.5rem; right: 2.5rem; bottom: 2.5rem; }
+  .hero-card { right: 2.5rem; top: 6.5rem; }
+}
+@media (max-width: 639px) {
+  .hero-card { top: auto; bottom: 11.5rem; left: 1.5rem; right: 1.5rem; width: auto; }
+  .hero-card .card .aspect-video { display: none; }
+  .hero-copy { bottom: 1.25rem; }
+  .hero-q { display: none; }
+  .hero-copy .h-xl { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage[data-motion="on"] { height: auto; }
+  .hero-stage[data-motion="on"] .hero-pin { position: relative; height: auto; }
+  .dissolve { display: none; }
+}
+/* The hero card must not be a scroll container, or the stage cannot pin */
+.card.hero-shell { overflow: clip; }
