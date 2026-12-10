@@ -29,7 +29,7 @@ export default function Quiz({ className = "" }: { className?: string }) {
   return (
     <div className={`on-dark card bg-night text-bone p-5 sm:p-6 ${className}`}>
       <div className="flex items-center gap-4">
-        <span className="display text-ember text-base">
+        <span className="text-ember text-sm font-medium">
           {QUIZ.stepLabel} {Math.min(step + 1, total)}/{total}
         </span>
         <span className="h-[3px] w-36 rounded-full bg-bone/15 overflow-hidden" aria-hidden="true">
@@ -39,7 +39,7 @@ export default function Quiz({ className = "" }: { className?: string }) {
 
       {!done ? (
         <>
-          <p className="display mt-4 text-[1.6rem] leading-[0.95]">{QUIZ_STEPS[step].question}</p>
+          <p className="display mt-4 text-[1.5rem] leading-[1]">{QUIZ_STEPS[step].question}</p>
           <div className="mt-5 flex flex-col sm:flex-row gap-3">
             <select
               aria-label={QUIZ_STEPS[step].question}
@@ -72,7 +72,7 @@ export default function Quiz({ className = "" }: { className?: string }) {
         </>
       ) : (
         <>
-          <p className="display mt-4 text-[1.6rem] leading-[0.95]">{QUIZ.done.heading}</p>
+          <p className="display mt-4 text-[1.5rem] leading-[1]">{QUIZ.done.heading}</p>
           <p className="mt-2 text-bone/75 text-sm">{QUIZ.done.body}</p>
           <div className="mt-4">
             <FreeForm compact dark extra={{ answers: answers.join(" | ") }} />

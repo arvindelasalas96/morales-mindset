@@ -66,7 +66,7 @@ export default function ZoomGrid({ statement, caption }: { statement: string[]; 
           <Photo media={MEDIA.handstand} sizes="100vw" className="opacity-80" />
           <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/30 to-night/40" aria-hidden="true" />
           <div className="grain-local" aria-hidden="true" />
-          <p className="relative display text-center leading-[0.9] px-[6cqw] text-[17cqw]">
+          <p className="relative display text-center leading-[0.95] px-[7cqw] text-[13cqw]">
             {statement.map((l) => (
               <span key={l} className="block">
                 {l}

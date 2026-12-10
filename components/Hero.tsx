@@ -2,17 +2,17 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Quiz from "@/components/Quiz";
-import { HERO } from "@/content/story";
-import { KIT_ART } from "@/components/Kit";
 import Photo from "@/components/Photo";
+import Arrow from "@/components/Arrow";
+import { HERO } from "@/content/story";
 import { MEDIA } from "@/content/media";
 
-// The hero: one inset rounded card filling the viewport, the video behind,
-// the nav inside the frame, the headline bottom left, the quiz card under it,
-// and the wordmark bleeding off the bottom edge. Entrance plays once the
-// loader ends: the headline lines rise, then the quiz card, then the chips.
+// Split hero: the insight and the claim on the left, one sharp photo on the
+// right in a card that never grows past the photo's own pixels. Entrance
+// plays once the loader ends.
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -21,19 +21,17 @@ export default function Hero() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lines = el.querySelectorAll<HTMLElement>(".hero-line > span");
     const rest = el.querySelectorAll<HTMLElement>(".hero-rest");
-    const mark = el.querySelector<HTMLElement>(".hero-mark");
     if (reduced) {
-      gsap.set([lines, rest], { clearProps: "all", opacity: 1, y: 0 });
+      gsap.set([lines, rest], { clearProps: "all" });
       return;
     }
-    gsap.set(rest, { autoAlpha: 0, y: 20 });
+    gsap.set(rest, { autoAlpha: 0, y: 18 });
     const play = () => {
-      const tl = gsap.timeline();
-      tl.to(lines, { y: 0, duration: 1, ease: "power4.out", stagger: 0.1 }, 0.1)
-        .fromTo(mark, { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.2, ease: "power3.out" }, 0.2)
-        .to(rest, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.12 }, 0.6);
+      gsap
+        .timeline()
+        .to(lines, { y: 0, duration: 1, ease: "power4.out", stagger: 0.1 }, 0.1)
+        .to(rest, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.1 }, 0.5);
     };
-    // Wait for the loader (it sets data-intro when done), with a 2.5s cap.
     if (document.documentElement.getAttribute("data-intro") === "play" || !document.documentElement.hasAttribute("data-loading")) {
       play();
       return;
@@ -57,45 +55,40 @@ export default function Hero() {
 
   return (
     <section ref={ref} className="p-[var(--frame)] pb-0">
-      <div className="on-dark card bg-night text-bone min-h-[calc(100svh-var(--frame))] relative isolate">
-        {/* Poster from Will's intro video. Swap for the muted looping video once Will sends it. */}
-        <div className="absolute inset-0 -z-10 hero-bg" aria-hidden="true">
-          <Photo media={MEDIA.kbHandstand} priority sizes="100vw" className="object-[50%_60%]" />
-        </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/90 via-night/45 to-night/30" aria-hidden="true" />
+      <div className="on-dark card bg-night text-bone relative isolate overflow-hidden">
         <div className="grain-local" aria-hidden="true" />
-
         <Nav overlay />
-
-        <div className="relative z-10 px-6 sm:px-10 pt-36 sm:pt-44 pb-28 sm:pb-36 lg:pb-[19rem] flex flex-col justify-end min-h-[calc(100svh-var(--frame))]">
-          <h1 className="h-xl lines">
-            {HERO.headline.map((l) => (
-              <span key={l} className="line hero-line">
-                <span>{l}</span>
+        <div className="relative px-6 sm:px-10 pt-24 sm:pt-28 lg:pt-12 pb-10 sm:pb-14 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div className="max-w-2xl">
+            <h1 className="h-xl lines">
+              <span className="line hero-line">
+                <span>{HERO.insight}</span>
               </span>
-            ))}
-          </h1>
-          <div className="hero-rest mt-6 max-w-md lg:absolute lg:left-10 lg:bottom-8">
-            <Quiz />
-          </div>
-          <div className="hero-rest hidden lg:flex absolute right-10 bottom-12 items-center gap-4">
-            <ul className="flex -space-x-2 text-ember" aria-label="The kit">
-              {KIT_ART.map((Art, i) => (
-                <li key={i} className="h-11 w-11 rounded-full bg-bone/10 border border-bone/20 grid place-items-center">
-                  <Art className="h-6 w-7" />
-                </li>
-              ))}
-            </ul>
-            <div className="leading-tight">
-              <p className="display text-2xl">$5 kit</p>
-              <p className="text-sm text-bone/70">{HERO.chip}</p>
+              <span className="line hero-line">
+                <span className="text-bone/55">{HERO.insight2}</span>
+              </span>
+            </h1>
+            <p className="hero-rest mt-6 text-lg sm:text-xl text-bone/90 max-w-xl">{HERO.claim}</p>
+            <p className="hero-rest mt-3 text-sm text-bone/60 max-w-md">{HERO.proof}</p>
+            <div className="hero-rest mt-7 flex flex-wrap gap-3">
+              <Link href={HERO.primary.href} className="btn btn-bone">
+                {HERO.primary.label}
+                <Arrow />
+              </Link>
+              <Link href={HERO.secondary.href} className="btn btn-ghost">
+                {HERO.secondary.label}
+              </Link>
             </div>
           </div>
+          <div className="hero-rest lg:justify-self-end w-full max-w-[440px]">
+            <div className="card bg-night/60 aspect-square relative">
+              <Photo media={MEDIA.windmill} priority sizes="(min-width: 1024px) 440px, 100vw" />
+            </div>
+            <p className="mt-3 text-xs text-bone/50">{HERO.chip}. Will Morales, barefoot, the way he trains.</p>
+          </div>
         </div>
-
-        {/* The wordmark, clipped by the card's bottom edge */}
-        <div className="hero-mark absolute left-0 right-0 bottom-0 overflow-hidden h-[0.62em] wordmark text-bone/90 mix-blend-overlay pointer-events-none" aria-hidden="true">
-          <span className="block translate-y-[0.1em] px-6 sm:px-10">{HERO.wordmark}</span>
+        <div className="hero-rest relative px-6 sm:px-10 pb-8 sm:pb-10">
+          <Quiz className="max-w-xl" />
         </div>
       </div>
     </section>

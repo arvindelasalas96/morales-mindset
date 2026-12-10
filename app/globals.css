@@ -15,7 +15,7 @@
   --color-night: var(--night);
   --color-ember: var(--ember);
   --color-ink: var(--ink);
-  --font-display: var(--font-anton);
+  --font-display: var(--font-bricolage);
   --font-body: var(--font-instrument);
 }
 
@@ -43,37 +43,37 @@ body {
   overflow-x: clip;
 }
 
-/* Display type: heavy condensed uppercase, tight leading, like the reference */
+/* Display type: heavy grotesque, sentence case, tight */
 .display,
 h1,
 h2,
 h3 {
-  font-family: var(--font-display), Impact, sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  line-height: 0.88;
-  letter-spacing: 0.005em;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 .h-xl {
-  font-size: clamp(2rem, 8.5vw, 7.25rem);
+  font-size: clamp(2.2rem, 4.6vw, 4.2rem);
 }
 .h-lg {
-  font-size: clamp(2.6rem, 6.4vw, 5.5rem);
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
 }
 .h-md {
-  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
 }
 .h-sm {
-  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
 }
 
 /* The giant background wordmark */
 .wordmark {
-  font-family: var(--font-display), Impact, sans-serif;
-  text-transform: uppercase;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
   line-height: 0.8;
-  letter-spacing: -0.01em;
-  font-size: clamp(6rem, 24vw, 22rem);
+  letter-spacing: -0.05em;
+  font-size: clamp(5rem, 20vw, 18rem);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -88,10 +88,9 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-display), Impact, sans-serif;
-  text-transform: uppercase;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 500;
   font-size: 0.95rem;
-  letter-spacing: 0.04em;
 }
 .eyebrow::before {
   content: "";
@@ -206,7 +205,7 @@ p {
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.09;
+  opacity: 0.05;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 220px 220px;
@@ -234,6 +233,15 @@ p {
 .no-js .lines .line > span,
 .lines.is-in .line > span {
   transform: none;
+}
+
+/* Receipts: big numbers */
+.num {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Marquee */

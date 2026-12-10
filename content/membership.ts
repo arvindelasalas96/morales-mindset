@@ -5,10 +5,10 @@ export const CHECKOUT_YEARLY = ""; // TODO: Stripe payment link
 export const COACHING_APPLY_URL = ""; // TODO: application form
 
 export const FREE = {
-  heading: "Start with one routine, free",
-  body: "The full daily routine, exactly as I do it. Ten minutes. Tell me where to send it.",
+  heading: "Do one routine with me. Free.",
+  body: "Ten minutes, every joint, exactly as I do it every morning. If your body feels different after, you'll know. Where do I send it?",
   button: "Send it",
-  afterSubmit: "Check your inbox. The routine is on its way. See you tomorrow, brother.",
+  afterSubmit: "It's on the way. Check your inbox, then do it tomorrow morning. See you there, brother.",
 };
 
 export const MEMBERSHIP = {
@@ -16,8 +16,9 @@ export const MEMBERSHIP = {
   monthly: 29,
   yearly: 290,
   currency: "USD",
-  heading: "Do the routine with me, every day",
-  body: "This is a lifestyle, not a fix. Nothing here is a 21-day program or a summer shred. You show up, I show up, and we move every joint in the body together.",
+  heading: "Then do it with me every day",
+  body: "Every morning there's a routine waiting. Ten minutes, every joint. The library is organized by joint so when your hips are the problem, you go straight to hips. New videos every week. Breathing and pelvic floor work, because that's where most people are leaking strength. And when the foundation is there, the progressions: handstands, the bent press, kettlebell flow.",
+  body2: "This is a lifestyle, not a fix. Nothing here is a 21-day program or a summer shred. You show up, I show up.",
   includes: [
     "Today's routine, every day",
     "The full library, organized joint by joint",
@@ -35,7 +36,7 @@ export const MEMBERSHIP = {
 };
 
 export const COACHING = {
-  heading: "Coach with me",
-  body: "A handful of people at a time. I send you one kettlebell, and with that kettlebell we teach you that the world is your gym. Never hire a fat personal trainer. When you work with me, I'm battling in the trenches with you.",
+  heading: "Or coach with me, one on one",
+  body: "A handful of people at a time. I send you one kettlebell and with that kettlebell we teach you that the world is your gym. When you work with me I'm in the trenches with you. Never hire a fat personal trainer.",
   button: "Apply to coach with Will",
 };

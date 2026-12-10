@@ -2,8 +2,8 @@ export const SITE_NAME = "Morales Mindset";
 export const SITE_TAGLINE = "Take your body back. Ten minutes a day.";
 
 export const NAV = [
-  { label: "The routine", href: "/#routine" },
-  { label: "Kit", href: "/#kit" },
+  { label: "How it works", href: "/#insight" },
+  { label: "Receipts", href: "/#receipts" },
   { label: "The daily", href: "/#daily" },
   { label: "Will", href: "/#will" },
 ];

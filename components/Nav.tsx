@@ -13,7 +13,7 @@ export default function Nav({ overlay = false }: { overlay?: boolean }) {
   return (
     <header className={`${overlay ? "absolute inset-x-0 top-0 z-30" : "relative z-30 bg-bone"} ${tone}`}>
       <nav aria-label="Main" className="px-6 sm:px-10 h-20 sm:h-24 flex items-center justify-between gap-4">
-        <Link href="/" className="display text-2xl sm:text-3xl tracking-tight">
+        <Link href="/" className="display text-xl sm:text-2xl tracking-tight font-extrabold">
           {SITE_NAME}
         </Link>
         <ul className="hidden md:flex items-center gap-7 text-[1.05rem] absolute left-1/2 -translate-x-1/2">
@@ -47,7 +47,7 @@ export default function Nav({ overlay = false }: { overlay?: boolean }) {
       </nav>
       {open && (
         <div id="mobile-menu" className="md:hidden absolute inset-x-4 top-20 z-40 card bg-night text-bone p-6">
-          <ul className="grid gap-4 display text-3xl">
+          <ul className="grid gap-4 display text-2xl">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} onClick={() => setOpen(false)}>
