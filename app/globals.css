@@ -456,3 +456,58 @@ details[open] .plus {
 }
 /* The hero card must not be a scroll container, or the stage cannot pin */
 .card.hero-shell { overflow: clip; }
+
+/* Loading screen: every full load and every page change (components/Loader.tsx) */
+.loader {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--bone); color: var(--night);
+  display: grid; place-items: center;
+  will-change: clip-path;
+}
+.loader[data-mode="cover"] { animation: loader-cover 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.loader[data-mode="wipe"] { animation: loader-wipe 520ms cubic-bezier(0.76, 0, 0.24, 1) both; pointer-events: none; }
+@keyframes loader-cover {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes loader-wipe {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 100% 0); }
+}
+.loader-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image:
+    linear-gradient(rgb(4 21 20 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(4 21 20 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+.loader-center { position: relative; text-align: left; }
+.loader-brand {
+  font-family: var(--font-display), sans-serif; font-weight: 800; letter-spacing: -0.02em;
+  font-size: 0.95rem; color: rgb(4 21 20 / 0.5);
+  animation: loader-in 400ms ease both;
+}
+.loader-line {
+  margin-top: 0.5rem; display: flex; align-items: center; gap: 0.7rem;
+  font-family: var(--font-display), sans-serif; font-weight: 700; letter-spacing: -0.02em;
+  font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.1;
+}
+.loader-dot { width: 11px; height: 11px; border-radius: 2px; background: var(--ember); flex: none; animation: loader-blink 1s steps(2, start) infinite; }
+.loader-type {
+  display: inline-block; white-space: nowrap;
+  animation: loader-type 650ms steps(26) 120ms both;
+}
+.loader-cursor { animation: loader-blink 0.8s steps(2, start) infinite; color: rgb(4 21 20 / 0.6); }
+.loader-dest, .loader-corner {
+  position: absolute; bottom: 1.25rem; font-size: 0.75rem; letter-spacing: 0.02em; color: rgb(4 21 20 / 0.45);
+  font-family: var(--font-body), sans-serif;
+}
+.loader-dest { left: 1.25rem; }
+.loader-corner { right: 1.25rem; }
+@keyframes loader-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes loader-blink { to { visibility: hidden; } }
+@keyframes loader-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .loader { display: none; }
+}

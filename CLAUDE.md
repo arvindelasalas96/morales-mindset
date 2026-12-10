@@ -46,8 +46,8 @@ cards, arvindelasalas.co for the floating pill nav, the tag pills around
 the headline, the before/after card and the word-fill statement. The page
 is light (bone) most of the way; night only for the hero, the ten-minutes
 section and the close. Ember only on dots, numbers and one button. No red
-slabs, no giant wordmarks, no marquee, no icons, no loader, no smooth
-scroll library: native scroll with reveals.
+slabs, no giant wordmarks, no marquee, no icons, no smooth scroll
+library: native scroll with reveals.
 
 Palette (CSS custom properties in app/globals.css):
 
@@ -125,6 +125,21 @@ sessionStorage) and ride with the email as the form's `answers` field
 ("neck: couldn't | toe: could | breath: couldn't"), so Will's first reply
 can be about the joint they missed. Resend branches per check are a
 later session.
+
+## Loading screen (components/Loader.tsx, in the layout)
+
+Plays on every full page load (about 1.1 s) and on every page change
+(about 0.7 s): link clicks to another route, back and forward. Bone
+screen with a faint tile grid (a nod to the hero wall), "Morales Mindset"
+small, an ember square, one line typing in Will's words (rotating:
+"Ten minutes. Every joint." / "Every joint, every day." / "Same 24 hours
+as everyone else."), the destination route bottom left, "Omaha,
+Nebraska" bottom right, then a wipe up into the page. Same-page links
+(in-page anchors, the current route), external links and new tabs never
+trigger it. Clicks are intercepted in the capture phase so next/link
+does not navigate first; a 240 ms cover, then router.push, then the hold
+and the wipe once the pathname changes. Under reduced motion it never
+shows and navigation is instant. Add lines in LINES, in his words only.
 
 ## Content
 
