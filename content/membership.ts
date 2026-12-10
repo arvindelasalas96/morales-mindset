@@ -6,7 +6,7 @@ export const COACHING_APPLY_URL = ""; // TODO: application form
 
 export const FREE = {
   heading: "Do one routine with me. Free.",
-  body: "Ten minutes, every joint, exactly as I do it every morning. If your body feels different after, you'll know. Where do I send it?",
+  body: "The routine is on this page, no wall. If you want it waiting in your inbox every morning, and a word from me on the check you missed, leave your email.",
   button: "Send it",
   afterSubmit: "It's on the way. Check your inbox, then do it tomorrow morning. See you there, brother.",
 };
@@ -55,7 +55,7 @@ export const WEEK = [
 
 // What happens after the button. Nothing hidden.
 export const AFTER_STEPS = [
-  "One email with the routine. That's the only email.",
+  "One email with the routine, and a line on the check you couldn't do. No sequence, no funnel.",
   "Ten minutes. Do it tomorrow morning, before coffee.",
   "If your body feels different, come back. If not, you lost ten minutes.",
 ];

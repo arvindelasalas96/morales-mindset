@@ -1,7 +1,8 @@
 import Hero from "@/components/Hero";
-import { TrustStrip, Insight, BeforeAfter, TenMinutes, PhotoWall, Story, Close } from "@/components/Home";
+import { TrustStrip, Insight, BeforeAfter, Routine, Story, Close } from "@/components/Home";
 
-// Seven beats, one ask: the free routine.
+// Six beats, one ask: the test, the why, the proof, the routine (free, no
+// wall), the email, the story.
 export default function Home() {
   return (
     <>
@@ -9,10 +10,9 @@ export default function Home() {
       <TrustStrip />
       <Insight />
       <BeforeAfter />
-      <TenMinutes />
-      <PhotoWall />
-      <Story />
+      <Routine />
       <Close />
+      <Story />
     </>
   );
 }

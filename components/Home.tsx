@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Lines, Fade, Eyebrow, Parallax } from "@/components/Reveal";
+import { Lines, Fade, Eyebrow } from "@/components/Reveal";
 import Photo from "@/components/Photo";
 import Counter from "@/components/Counter";
 import WordFill from "@/components/WordFill";
@@ -7,10 +7,11 @@ import FreeForm from "@/components/FreeForm";
 import Arrow from "@/components/Arrow";
 import { TRUST, BEFORE_AFTER } from "@/content/story";
 import { ROUTINE } from "@/content/routine";
-import { STATS } from "@/content/kit";
+import { KIT } from "@/content/kit";
 import { WEEK, AFTER_STEPS, FREE, MEMBERSHIP } from "@/content/membership";
 import { FRIEND } from "@/content/credentials";
-import { MEDIA } from "@/content/media";
+import { MEDIA, YOUTUBE_IDS } from "@/content/media";
+import YouTube from "@/components/YouTube";
 
 const wrap = "px-6 sm:px-10";
 
@@ -94,30 +95,29 @@ export function BeforeAfter() {
   );
 }
 
-/* 5. What ten minutes looks like: a week with Will, and the kit */
-export function TenMinutes() {
+/* 4. The routine, ungated. The advisor gives before asking. */
+export function Routine() {
   return (
-    <section id="daily" className="on-dark bg-night text-bone relative scroll-mt-24">
+    <section id="routine" className="on-dark bg-night text-bone relative scroll-mt-24">
       <div className="grain-local" aria-hidden="true" />
-      <div className={`${wrap} py-24 sm:py-32 grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16`}>
+      <div className={`${wrap} py-24 sm:py-32 grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:items-start`}>
         <div>
-          <Eyebrow className="text-bone">Ten minutes, every morning</Eyebrow>
-          <Lines as="h2" className="h-lg mt-4" lines={["Every joint gets", "its turn."]} />
-          <Fade className="mt-6 text-bone/80 space-y-4">
-            <p>{MEMBERSHIP.body}</p>
-            <p>{MEMBERSHIP.body2}</p>
+          <Eyebrow className="text-bone">No email, no wall</Eyebrow>
+          <Lines as="h2" className="h-lg mt-4" lines={["Do one routine with me.", "Right here. Free."]} />
+          <Fade className="mt-6 text-bone/80 max-w-xl space-y-4">
+            <p>{ROUTINE.body[1]}</p>
           </Fade>
-          <Fade className="mt-6 flex flex-wrap gap-3 items-center">
-            <Link href="/free" className="btn btn-bone">
-              Do one for free
-              <Arrow />
-            </Link>
-            <Link href="/membership" className="btn btn-ghost">
-              The daily, ${MEMBERSHIP.monthly} a month
-            </Link>
+          <Fade className="mt-8">
+            <div className="card bg-night/60 relative aspect-video">
+              {/* TODO: swap for Will's full ten-minute routine once it is on YouTube. */}
+              <YouTube id={YOUTUBE_IDS[0]} title="A routine with Will">
+                <Photo media={MEDIA.thumb9090} className="opacity-85" />
+              </YouTube>
+            </div>
+            <p className="mt-3 text-xs text-bone/50">Ten minutes. Barefoot is better. Do it before coffee.</p>
           </Fade>
         </div>
-        <Fade>
+        <Fade className="lg:pt-24">
           <div className="card bg-bone text-night p-6 sm:p-8">
             <p className="text-sm text-night/60">A week inside the daily</p>
             <ol className="mt-4 hairline">
@@ -128,52 +128,13 @@ export function TenMinutes() {
                 </li>
               ))}
             </ol>
+            <p className="mt-5 text-sm text-night/70">{KIT.lead}</p>
+            <Link href="/membership" className="btn btn-ghost-dark mt-5">
+              The daily, ${MEMBERSHIP.monthly} a month
+              <Arrow />
+            </Link>
           </div>
         </Fade>
-      </div>
-      <div className={`${wrap} pb-24 sm:pb-32`}>
-        <Lines as="h3" className="h-md max-w-xl" lines={["Everything you need costs about five dollars."]} />
-        <div className="mt-8 grid gap-4 sm:grid-cols-3 max-w-5xl">
-          {STATS.map((s, i) => (
-            <Parallax key={s.small} y={[-6, -12, -18][i]}>
-              <div className="card bg-night/60 aspect-[4/5] relative flex flex-col justify-end p-6">
-                <Photo media={[MEDIA.tree, MEDIA.ikmf, MEDIA.gondola][i]} className="opacity-85" />
-                <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" aria-hidden="true" />
-                <p className="relative num text-[clamp(3rem,5vw,4.5rem)]">
-                  {s.big}
-                  <span className="block text-[0.38em] font-bold tracking-tight">{s.small}</span>
-                </p>
-                <p className="relative mt-2 text-sm text-bone/75">{s.note}</p>
-              </div>
-            </Parallax>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* Photo wall: three columns at different speeds, every photo at its own size */
-export function PhotoWall() {
-  const cols = [
-    [MEDIA.sunValley, MEDIA.bjj, MEDIA.wallHandstand],
-    [MEDIA.kbHandstand, MEDIA.attic, MEDIA.thumb9090],
-    [MEDIA.tedx, MEDIA.gravel, MEDIA.vest],
-  ];
-  return (
-    <section className={`${wrap} py-16 sm:py-20 overflow-hidden`} aria-label="Photos of Will">
-      <div className="grid grid-cols-3 gap-3 sm:gap-5 max-w-6xl mx-auto">
-        {cols.map((col, c) => (
-          <Parallax key={c} y={[-8, 6, -14][c]} className={c === 1 ? "mt-10 sm:mt-16" : ""}>
-            <ul className="grid gap-3 sm:gap-5">
-              {col.map((m) => (
-                <li key={m.src} className="card bg-night/10 relative" style={{ aspectRatio: `${m.w} / ${m.h}` }}>
-                  <Photo media={m} />
-                </li>
-              ))}
-            </ul>
-          </Parallax>
-        ))}
       </div>
     </section>
   );
@@ -206,7 +167,7 @@ export function Close() {
       <div className="on-dark card bg-night text-bone relative overflow-hidden px-6 sm:px-10 py-16 sm:py-24 grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <div className="grain-local" aria-hidden="true" />
         <div className="relative">
-          <Lines as="h2" className="h-lg" lines={["Ten minutes tomorrow morning.", "That's the whole ask."]} />
+          <Lines as="h2" className="h-lg" lines={["Want it in your inbox", "tomorrow morning?"]} />
           <Fade className="mt-5 text-bone/80">
             <p>{FREE.body}</p>
           </Fade>
