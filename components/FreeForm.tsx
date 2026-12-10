@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { FREE } from "@/content/membership";
+import { useResults, resultsToAnswers } from "@/lib/check-store";
 import Arrow from "@/components/Arrow";
 
 type State = "idle" | "sending" | "done" | "error";
 
 // Netlify Forms. The static definition lives in public/__forms.html.
-// Field names (name, email, answers) must match it.
+// Field names (name, email, answers) must match it. `answers` carries the
+// self-check results so Will knows which joint to write about.
 export default function FreeForm({
   compact = false,
   dark = false,
@@ -18,6 +20,7 @@ export default function FreeForm({
   extra?: Record<string, string>;
 }) {
   const [state, setState] = useState<State>("idle");
+  const answers = resultsToAnswers(useResults());
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,6 +66,7 @@ export default function FreeForm({
       className={compact ? "grid gap-3 sm:grid-cols-[1fr_1.2fr_auto]" : "grid gap-3 max-w-md"}
     >
       <input type="hidden" name="form-name" value="free-routine" />
+      <input type="hidden" name="answers" value={answers} />
       {Object.entries(extra).map(([k, v]) => (
         <input key={k} type="hidden" name={k} value={v} />
       ))}

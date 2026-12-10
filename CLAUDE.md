@@ -8,8 +8,8 @@ twice (16 broken vertebrae at 23, prostate cancer at 36) with almost no
 equipment. Side project, run by Will, built and maintained by Arvin De las
 Alas. Hosted on Arvin's GitHub and Netlify. All edits run through Arvin.
 
-Routes: / (home, seven beats), /free (the clean landing page: hero with
-the quiz, then the form), /membership (price, the week card, scholarship,
+Routes: / (home, six beats), /free (the landing page: the routine, then
+the form), /membership (price, the week card, scholarship,
 coaching, FAQ), /story (the long story, TEDx, credentials). No /members
 until the portal exists. No other routes.
 
@@ -86,13 +86,26 @@ Motion (components/Reveal.tsx, Counter.tsx, WordFill.tsx, Nav.tsx):
   scroll. The pill nav shrinks past 80px. Tag pills bob. Everything off
   under reduced motion; everything visible without JavaScript.
 
-Page order (app/page.tsx), seven beats, one ask: Hero (tag pills, the
-insight, claim, proof line, one button, the 3-question quiz), trust strip
-(text only), Insight with word fill, Before/After card with counters,
-Ten minutes (a week inside the daily, then the $5 kit cards), photo wall
-(three columns, different speeds), one story, Close (form plus what
-happens after, "there is no step four"). A sticky "free routine" bar on
-phones once the hero is past.
+Advisor, not seller (Dennis's training, applied 2026-12-10): the site
+never pokes a bruise or gates the gift. No tag pills, no quiz, nothing
+that bobs or floats. The visitor researches themselves, Will gives the
+routine away, then asks once.
+
+Page order (app/page.tsx), six beats, one ask: Hero = the 60-second
+self-check (components/SelfCheck.tsx, content/check.ts: neck, big toe,
+breath; each card a clip slot, the check in two sentences, "I could /
+I couldn't"; when all three are answered Will's question lands), trust
+strip (text only), Insight with word fill (the why), Before/After card
+with counters (the proof), Routine (the full routine as a lite embed,
+free, no wall, with the week card and a quiet membership link), Close
+(the email ask, after the gift), one story. A sticky "free routine" bar
+on phones once the self-check is past.
+
+Signals: the self-check answers live in lib/check-store.ts (memory plus
+sessionStorage) and ride with the email as the form's `answers` field
+("neck: couldn't | toe: could | breath: couldn't"), so Will's first reply
+can be about the joint they missed. Resend branches per check are a
+later session.
 
 ## Content
 
@@ -113,6 +126,11 @@ confirm with Will before launch.
 
 ## Seams (TODO, fill when Will sends them)
 
+- The three self-check clips (content/check.ts `video`, 30 seconds each)
+  and the full ten-minute routine (components/Home.tsx Routine, today the
+  old site's first YouTube video stands in). Will also confirms the three
+  checks are the ones he would use and approves the one non-voice-note
+  line, CHECK.reveal.
 - Hero video of Will doing the routine (components/Hero.tsx): today the
   intro video's poster frame sits there with a slow push in. The old site's
   intro.mp4 (1.8 MB, 45 s) can replace it once it can be fetched.
@@ -137,7 +155,7 @@ unoptimized, because Netlify's image optimizer timed out on first hits.
 Netlify Forms, App Router pattern: the static definition in
 public/__forms.html (form "free-routine", honeypot "bot-field") is
 detected at deploy. The opt-in form on /free posts urlencoded data with
-form-name to /__forms.html. Field names: name, email, answers (the quiz choices). Keep them in sync
+form-name to /__forms.html. Field names: name, email, answers (the self-check results). Keep them in sync
 in both places. After deploy, set the notification email to Will in the
 Netlify dashboard under Forms, and wire the routine video delivery
 (Resend) in a later session.

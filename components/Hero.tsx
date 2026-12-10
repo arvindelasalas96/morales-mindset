@@ -2,17 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import Link from "next/link";
-import Quiz from "@/components/Quiz";
-import Photo from "@/components/Photo";
-import Arrow from "@/components/Arrow";
-import { HERO, TAGS } from "@/content/story";
-import { MEDIA } from "@/content/media";
+import SelfCheck from "@/components/SelfCheck";
+import { Eyebrow } from "@/components/Reveal";
+import { HERO } from "@/content/story";
+import { CHECK } from "@/content/check";
 
-// Split hero on one dark card: the insight, the tag pills (what people want
-// gone), one claim, one button, the quiz. Photo at its own size, never
-// upscaled. Lines rise once on load.
-export default function Hero({ compact = false }: { compact?: boolean }) {
+// The hero is a test, not a headline. One dark card: the ask to check
+// three joints, then the three checks. No pills, no quiz, no photo
+// competing with the test. Lines rise once on load.
+export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -29,46 +27,24 @@ export default function Hero({ compact = false }: { compact?: boolean }) {
   }, []);
 
   return (
-    <section ref={ref} className="p-[var(--frame)] pb-0">
+    <section id="hero" ref={ref} className="p-[var(--frame)] pb-0">
       <div className="on-dark card bg-night text-bone relative isolate overflow-hidden">
         <div className="grain-local" aria-hidden="true" />
-        <div className="relative px-6 sm:px-10 pt-28 sm:pt-32 pb-10 sm:pb-12 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-          <div className="max-w-2xl">
-            <ul className="hero-rest flex flex-wrap gap-2 mb-5" aria-label="What people come here to get rid of">
-              {TAGS.map((t) => (
-                <li key={t} className="tag">
-                  {t}
-                </li>
+        <div className="relative px-6 sm:px-10 pt-28 sm:pt-32 pb-10 sm:pb-14">
+          <div className="max-w-3xl">
+            <Eyebrow className="hero-rest text-bone">{CHECK.eyebrow}</Eyebrow>
+            <h1 className="h-xl lines mt-4">
+              {CHECK.heading.map((l, i) => (
+                <span key={l} className="line hero-line">
+                  <span className={i === 1 ? "text-bone/55" : ""}>{l}</span>
+                </span>
               ))}
-            </ul>
-            <h1 className="h-xl lines">
-              <span className="line hero-line">
-                <span>{HERO.insight}</span>
-              </span>
-              <span className="line hero-line">
-                <span className="text-bone/55">{HERO.insight2}</span>
-              </span>
             </h1>
-            <p className="hero-rest mt-6 text-lg sm:text-xl text-bone/90 max-w-xl">{HERO.claim}</p>
-            <p className="hero-rest mt-3 text-sm text-bone/60 max-w-md">{HERO.proof}</p>
-            {compact ? null : (
-              <div className="hero-rest mt-7">
-                <Link href={HERO.primary.href} className="btn btn-bone">
-                  {HERO.primary.label}
-                  <Arrow />
-                </Link>
-              </div>
-            )}
+            <p className="hero-rest mt-5 text-sm text-bone/60 max-w-md">{HERO.proof}</p>
           </div>
-          <div className="hero-rest lg:justify-self-end w-full max-w-[420px]">
-            <div className="card bg-night/60 aspect-square relative">
-              <Photo media={MEDIA.windmill} priority />
-            </div>
-            <p className="mt-3 text-xs text-bone/50">{HERO.chip}. Will Morales, barefoot, the way he trains.</p>
+          <div className="hero-rest mt-10">
+            <SelfCheck />
           </div>
-        </div>
-        <div className="hero-rest relative px-6 sm:px-10 pb-8 sm:pb-10">
-          <Quiz className="max-w-xl" />
         </div>
       </div>
     </section>

@@ -99,4 +99,4 @@ export const BEFORE_AFTER = {
 };
 
 // The three tag pills around the headline, what people want gone.
-export const TAGS = ["Stiff mornings", "The back thing", "No gym", "Dad body"];
+
