@@ -29,7 +29,7 @@ function decode(q: string, p: number): string {
   for (let i = 0; i < q.length; i++) {
     const c = q[i];
     if (i < n) out += c;
-    else if (i < n + ahead && c !== " ") out += `<span class="pending">${GLYPHS[(i * 7 + Math.floor(p * 400)) % 26]}</span>`;
+    else if (i < n + ahead && c !== " ") out += `<span class="pending">${GLYPHS[(i * 7 + Math.floor(p * 60)) % 26]}</span>`;
     else out += `<span class="pending">${c === " " ? " " : " "}</span>`;
   }
   return out;
@@ -53,11 +53,18 @@ export default function Hero() {
     let raf = 0;
     let lastQ = "";
     let lastP = -1;
+    let smoothed = -1;
 
     function frame() {
       const r = el!.getBoundingClientRect();
       const total = r.height - window.innerHeight;
-      const p = total > 0 ? clamp(-r.top / total, 0, 1) : 1;
+      const target = total > 0 ? clamp(-r.top / total, 0, 1) : 1;
+      // Glide toward the scroll position instead of stepping with each
+      // wheel tick. Snaps on the first frame and when close enough.
+      if (smoothed < 0) smoothed = target;
+      smoothed += (target - smoothed) * 0.14;
+      if (Math.abs(target - smoothed) < 0.0004) smoothed = target;
+      const p = smoothed;
       if (p !== lastP) {
         lastP = p;
         progress.current = p;

@@ -3,23 +3,42 @@
 import { useEffect, useRef } from "react";
 
 // The dissolve. A wall of night tiles (a few ember) over Will's photo.
-// Scrolling the pinned stage peels them away in a diagonal sweep with
-// noise until he is fully there. Canvas draws only the tiles, so without
-// JavaScript the photo underneath simply shows. Under reduced motion the
-// canvas is never drawn.
+// Scrolling the pinned stage peels them away in one diagonal sweep whose
+// edge is a smooth noise curve, not confetti. Canvas draws only the
+// tiles, so without JavaScript the photo underneath simply shows. Under
+// reduced motion the canvas is never drawn.
 //
 // `progress` is a ref the parent updates each frame (0 to 1 through the
-// pinned stage); this component only paints.
+// pinned stage, already smoothed); this component only paints.
+//
+// One wave drives all the idle life: a band of lighter night crosses the
+// wall, and as it passes, the ember tiles in its path glow and a few
+// tiles on a fixed lattice open for a moment to show the photo. Nothing
+// is random per frame, so it reads as one motion, not noise.
 
-// Fewer columns on phones so the tiles stay chunky, not confetti.
 const colsFor = (w: number) => (w < 640 ? 14 : 28);
 const EMBER = "#F2452F";
 const NIGHT = "#041514";
 
-type Tile = { x: number; y: number; t: number; ember: boolean; peek: number; phase: number };
+type Tile = { x: number; y: number; t: number; ember: boolean; peek: boolean; x0: number; y0: number; x1: number; y1: number };
 
-const outExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+const smooth = (t: number) => t * t * (3 - 2 * t);
+const outExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+// Deterministic hash, so the wall looks the same on every visit.
+function hash(x: number, y: number, s = 0) {
+  let h = (x * 374761393 + y * 668265263 + s * 982451653) | 0;
+  h = (h ^ (h >>> 13)) * 1274126177;
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+// Smooth value noise over the tile grid: the organic edge of the sweep.
+function noise(x: number, y: number) {
+  const xi = Math.floor(x), yi = Math.floor(y);
+  const fx = smooth(x - xi), fy = smooth(y - yi);
+  const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+  return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy;
+}
 
 export default function Dissolve({ progress }: { progress: React.MutableRefObject<number> }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -33,18 +52,25 @@ export default function Dissolve({ progress }: { progress: React.MutableRefObjec
 
     let tiles: Tile[] = [];
     let COLS = 28;
-    let cell = 0;
     let rows = 0;
-    let last = -1;
     let raf = 0;
+    let visible = true;
 
     function seed() {
       tiles = [];
+      const cell = cv!.width / COLS;
       for (let y = 0; y < rows; y++)
         for (let x = 0; x < COLS; x++) {
-          const sweep = (x / COLS) * 0.55 + (y / rows) * 0.25;
-          const noise = Math.random() * 0.35;
-          tiles.push({ x, y, t: sweep + noise, ember: Math.random() < 0.025, peek: -1, phase: Math.random() * Math.PI * 2 });
+          const sweep = (x / COLS) * 0.6 + (y / rows) * 0.2;
+          const edge = noise(x / 4, y / 4) * 0.3;
+          // ember on a sparse lattice, never two touching
+          const ember = (x * 7 + y * 11) % 23 === 0 && hash(x, y, 1) < 0.7;
+          const peek = !ember && (x * 5 + y * 3) % 17 === 0;
+          tiles.push({
+            x, y, t: sweep + edge, ember, peek,
+            x0: Math.round(x * cell), y0: Math.round(y * cell),
+            x1: Math.round((x + 1) * cell), y1: Math.round((y + 1) * cell),
+          });
         }
     }
 
@@ -54,65 +80,48 @@ export default function Dissolve({ progress }: { progress: React.MutableRefObjec
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv!.width = Math.round(r.width * dpr);
       cv!.height = Math.round(r.height * dpr);
-      cell = cv!.width / COLS;
-      rows = Math.ceil(cv!.height / cell);
+      rows = Math.ceil(cv!.height / (cv!.width / COLS));
       seed();
-      last = -1;
     }
 
-    // Idle life, so the wall reads as something to open, not a screen that
-    // failed to load: a slow wave of lighter night crosses the wall, ember
-    // tiles pulse, and now and then a tile lifts for half a second to show
-    // the photo underneath, then seals again. All of it fades as the sweep
-    // takes over.
-    const PEEK_MS = 900;
     function draw(p: number, now: number) {
-      const W = cv!.width;
-      const H = cv!.height;
+      const W = cv!.width, H = cv!.height;
       ctx!.clearRect(0, 0, W, H);
       const reveal = clamp(p / 0.7, 0, 1);
       const idle = 1 - clamp(p / 0.25, 0, 1);
-      if (idle > 0 && Math.random() < 0.1) {
-        const t = tiles[Math.floor(Math.random() * tiles.length)];
-        if (t.peek < 0) t.peek = now;
-      }
-      const wave = ((now / 4200) % 1) * (COLS + rows);
+      // the wave: one diagonal band, 5.5 seconds per crossing
+      const span = COLS + rows;
+      const wave = ((now / 5500) % 1) * (span + 8) - 4;
       for (const t of tiles) {
-        const local = clamp((reveal - t.t) / 0.12, 0, 1);
+        const local = clamp((reveal - t.t) / 0.1, 0, 1);
         if (local >= 1) continue;
         let k = 1 - outExpo(local);
-        if (t.peek >= 0) {
-          const u = (now - t.peek) / PEEK_MS;
-          if (u >= 1) t.peek = -1;
-          else k *= 1 - Math.sin(u * Math.PI) * idle;
-        }
-        const size = cell * k;
-        const off = (cell - size) / 2;
-        const bleed = k === 1 ? 0.7 : 0;
+        const d = t.x + t.y - wave;
+        const inWave = d > -4 && d < 4 ? 1 - Math.abs(d) / 4 : 0; // 0..1, peak at the band centre
+        const lift = smooth(inWave) * idle;
+        if (t.peek && lift > 0) k *= 1 - lift * 0.9;
+        const w = (t.x1 - t.x0) * k, h = (t.y1 - t.y0) * k;
+        const ox = ((t.x1 - t.x0) - w) / 2, oy = ((t.y1 - t.y0) - h) / 2;
         if (t.ember) {
-          // night underneath so the pulse never shows the photo through
           ctx!.globalAlpha = 1;
           ctx!.fillStyle = NIGHT;
-          ctx!.fillRect(t.x * cell + off, t.y * cell + off, size + bleed, size + bleed);
-          ctx!.globalAlpha = 0.6 + 0.4 * (0.5 + 0.5 * Math.sin(now / 900 + t.phase)) * idle + 0.4 * (1 - idle);
+          ctx!.fillRect(t.x0 + ox, t.y0 + oy, w, h);
+          ctx!.globalAlpha = 0.55 + 0.45 * lift + 0.45 * (1 - idle);
           ctx!.fillStyle = EMBER;
         } else {
-          const d = Math.abs(t.x + t.y - wave);
-          const lift = d < 3.5 ? (1 - d / 3.5) * 0.7 * idle : 0;
           ctx!.globalAlpha = 1;
-          ctx!.fillStyle = lift > 0 ? `rgb(${4 + 14 * lift} ${21 + 22 * lift} ${20 + 20 * lift})` : NIGHT;
+          const l = lift * 0.6;
+          ctx!.fillStyle = l > 0.01 ? `rgb(${Math.round(4 + 16 * l)} ${Math.round(21 + 24 * l)} ${Math.round(20 + 22 * l)})` : NIGHT;
         }
-        ctx!.fillRect(t.x * cell + off, t.y * cell + off, size + bleed, size + bleed);
+        ctx!.fillRect(t.x0 + ox, t.y0 + oy, w, h);
       }
       ctx!.globalAlpha = 1;
     }
 
-    let visible = true;
+    let last = -1;
     function loop() {
       const p = progress.current;
-      // Draw every frame while the wall is up and on screen (idle motion);
-      // once the sweep is past, only when progress changes.
-      if (visible && (p < 0.72 || p !== last)) {
+      if (visible && (p < 0.72 || Math.abs(p - last) > 0.0005)) {
         draw(p, performance.now());
         last = p;
       }
