@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Boot from "@/components/Boot";
+import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <Boot />
+        <Loader />
         <Nav />
         <div className="grain" aria-hidden="true" />
         <main id="main" className="flex-1">
