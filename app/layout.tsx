@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import Smooth from "@/components/Smooth";
-import Loader from "@/components/Loader";
+import Boot from "@/components/Boot";
+import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import MobileBar from "@/components/MobileBar";
 import { SITE_NAME, SITE_TAGLINE } from "@/content/links";
-import { HERO } from "@/content/story";
 
 // Self-hosted fonts (SIL Open Font License), Latin subset.
 const bricolage = localFont({
@@ -25,7 +25,7 @@ const instrument = localFont({
 const base = process.env.DEPLOY_PRIME_URL || process.env.URL || "http://localhost:3000";
 
 const description =
-  "A daily joint-by-joint mobility practice from Will Morales. No gym required. Start with one free routine.";
+  "Your back hurts because your joints stopped moving. Ten minutes a day, every joint, from Will Morales. Start with one free routine.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(base),
@@ -47,13 +47,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <Loader word={HERO.wordmark} />
-        <Smooth />
+        <Boot />
+        <Nav />
         <div className="grain" aria-hidden="true" />
         <main id="main" className="flex-1">
           {children}
         </main>
         <Footer />
+        <MobileBar />
       </body>
     </html>
   );

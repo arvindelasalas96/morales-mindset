@@ -3,16 +3,14 @@ export const SITE_TAGLINE = "Take your body back. Ten minutes a day.";
 
 export const NAV = [
   { label: "How it works", href: "/#insight" },
-  { label: "Receipts", href: "/#receipts" },
-  { label: "The daily", href: "/#daily" },
-  { label: "Will", href: "/#will" },
+  { label: "The daily", href: "/membership" },
+  { label: "Will", href: "/story" },
 ];
 export const NAV_CTA = { label: "Free routine", href: "/free" };
 export const FOOTER_LINKS = [
   { label: "Free routine", href: "/free" },
-  { label: "Membership", href: "/membership" },
-  { label: "My story", href: "/story" },
-  { label: "Members", href: "/members" },
+  { label: "The daily", href: "/membership" },
+  { label: "Will's story", href: "/story" },
 ];
 export const CONTACT_EMAIL = ""; // TODO: Will's email
 

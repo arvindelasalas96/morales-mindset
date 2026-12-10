@@ -15,7 +15,7 @@ export const HERO = {
   proof: "From a guy who broke 16 vertebrae at 23, couldn't afford surgery, and rebuilt from two-pound weights.",
   wordmark: "Morales",
   chip: "Omaha, Nebraska",
-  primary: { label: "Send me the free routine", href: "/free" },
+  primary: { label: "Send me the free routine", href: "#free-form" },
   secondary: { label: "How it works", href: "/#insight" },
 };
 
@@ -70,3 +70,33 @@ export const STORY_LONG: string[] = [
   "A month later I told a buddy, let's run a half marathon three months after my prostatectomy. We did. Six months after surgery I did a sprint triathlon. At 40 I did my first Ironman. That September I did a 29029, 36 hours to climb the equivalent of Mount Everest. And in a month I'll be in Tanzania summiting Kilimanjaro.",
   "So here's the story I'd tell you no matter what happens: use difficulty in your favor. Use suffering in your favor. That's what I hope to bring to this site.",
 ];
+
+// Trust strip: places Will has actually been. Text only, no logos.
+export const TRUST = ["TEDxOmaha 2024", "Carson Group", "IKFF Worlds", "Ironman 70.3 Omaha", "29029 Sun Valley"];
+
+// Before and after, Will's own numbers. Nothing added.
+export const BEFORE_AFTER = {
+  before: {
+    label: "At 23",
+    lines: [
+      "16 vertebrae broken, collarbone, both lungs",
+      "Couldn't afford surgery",
+      "Five days in ICU, then his parents' couch",
+      "Couldn't lift his arms for a pull-up",
+      "Told to find a pain management clinic",
+    ],
+  },
+  after: {
+    label: "Now",
+    stats: [
+      { n: 1, suffix: "st", label: "at IKFF Worlds, kettlebell long cycle" },
+      { n: 70.3, suffix: "", label: "Ironman, Omaha, at 40" },
+      { n: 36, suffix: "h", label: "to climb the height of Everest at 29029" },
+      { n: 10, suffix: " min", label: "a day. Same routine, every morning" },
+    ],
+  },
+  bridge: "Two-pound weights. Then five. Every joint, every day, for ten years. All I chose was consistency.",
+};
+
+// The three tag pills around the headline, what people want gone.
+export const TAGS = ["Stiff mornings", "The back thing", "No gym", "Dad body"];

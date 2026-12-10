@@ -40,3 +40,25 @@ export const COACHING = {
   body: "A handful of people at a time. I send you one kettlebell and with that kettlebell we teach you that the world is your gym. When you work with me I'm in the trenches with you. Never hire a fat personal trainer.",
   button: "Apply to coach with Will",
 };
+
+// A sample week inside the daily. The library is organized by joint
+// (Arvin's offer design, 2026-12-08). Days are a sample, not a promise.
+export const WEEK = [
+  { day: "Mon", focus: "Neck and shoulders" },
+  { day: "Tue", focus: "Spine, segment by segment" },
+  { day: "Wed", focus: "Hips" },
+  { day: "Thu", focus: "Knees and ankles" },
+  { day: "Fri", focus: "Feet, down to the big toe" },
+  { day: "Sat", focus: "Breath and pelvic floor" },
+  { day: "Sun", focus: "The whole body, start to finish" },
+];
+
+// What happens after the button. Nothing hidden.
+export const AFTER_STEPS = [
+  "One email with the routine. That's the only email.",
+  "Ten minutes. Do it tomorrow morning, before coffee.",
+  "If your body feels different, come back. If not, you lost ten minutes.",
+];
+
+export const NOT_FOR_YOU =
+  "If you want a six-week shred, this isn't it. If you want to still be moving at seventy, keep reading.";
