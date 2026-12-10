@@ -92,9 +92,20 @@ that bobs or floats. The visitor researches themselves, Will gives the
 routine away, then asks once.
 
 Page order (app/page.tsx), six beats, one ask: Hero = the 60-second
-self-check (components/SelfCheck.tsx, content/check.ts: neck, big toe,
-breath; each card a clip slot, the check in two sentences, "I could /
-I couldn't"; when all three are answered Will's question lands), trust
+self-check (components/Hero.tsx, SelfCheck.tsx, Dissolve.tsx,
+content/check.ts: neck, big toe, breath; each check a card with a clip
+slot, the check in two sentences, "I could / I couldn't"; when all three
+are answered Will's question lands). The hero opens as a pinned stage,
+three screens of scroll (.hero-stage, data-motion="on" once JS runs): a
+wall of night tiles, a few ember, over Will's windmill photo (1440px
+square, never upscaled; cropped by object-fit). Scrolling peels the tiles
+away in a diagonal sweep with noise (canvas, tiles only, so the photo is
+there without JS). At 60% the eyebrow and headline rise, at 78% the first
+check card slides in from the right, and from 70% his question decodes
+letter by letter under the headline. The stage unpins into checks two and
+three. All of it is scroll position, nothing autoplays; reduced motion
+and no JS get a static full-height photo with every line visible. Then
+the trust
 strip (text only), Insight with word fill (the why), Before/After card
 with counters (the proof), Routine (the full routine as a lite embed,
 free, no wall, with the week card and a quiet membership link), Close
