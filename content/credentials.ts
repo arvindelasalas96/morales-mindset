@@ -8,6 +8,9 @@ export const CREDENTIALS = [
   "29029 finisher, the height of Everest in 36 hours",
   "Kilimanjaro summit, January 2027", // TODO: confirm date after the trip
   "11 years in physical therapy",
+  "TEDxOmaha 2024 speaker",
+  "OMYA Vitality Coach",
+  "Father of four",
 ];
 
 // A friend's story. Name and photo held until Will confirms permission.

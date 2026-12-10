@@ -1,7 +1,11 @@
 // Will's story, in his words, from his voice note of 2026-12-04.
 // The part about his father is left out on purpose (see CLAUDE.md).
 
-export const TED_TALK_URL = ""; // TODO: Will to send the link
+export const TED_TALK_URL = "https://youtu.be/iZTsKFY9tUY";
+
+// Will's short bio, his words, 2026-12-10
+export const BIO =
+  "Will Morales believes consistency is freedom. He's the founder of Morales Mindset, OMYA's Vitality Coach, a TEDx speaker, and a father of four. He helps driven leaders and parents build a body they can count on, move better, and keep the promises they make to themselves when life gets messy. Fundamentals never go out of style.";
 
 export const HERO = {
   headline: ["Take your body back.", "Ten minutes a day."],
