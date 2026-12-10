@@ -100,7 +100,12 @@ three screens of scroll (.hero-stage, data-motion="on" once JS runs): a
 wall of night tiles, a few ember, over Will's windmill photo (1440px
 square, never upscaled; cropped by object-fit). Scrolling peels the tiles
 away in a diagonal sweep with noise (canvas, tiles only, so the photo is
-there without JS). At 60% the eyebrow and headline rise, at 78% the first
+there without JS). Before the first scroll the wall is alive: a slow
+light wave crosses it, the ember tiles pulse, and tiles lift for under a
+second to show the photo beneath, then seal; a centred cue ("Scroll to
+reveal", an ember dot dropping down a line) sits at the bottom. The idle
+motion fades over the first quarter of the scroll, draws only while the
+stage is on screen and the tab visible, and is off under reduced motion. At 60% the eyebrow and headline rise, at 78% the first
 check card slides in from the right, and from 70% his question decodes
 letter by letter under the headline. The stage unpins into checks two and
 three. All of it is scroll position, nothing autoplays; reduced motion

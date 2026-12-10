@@ -413,12 +413,29 @@ details[open] .plus {
   will-change: transform;
 }
 .hero-card .card { background: rgb(4 21 20 / 0.78); backdrop-filter: blur(8px); }
-.hero-hint {
-  position: absolute; left: 0; right: 0; bottom: 0.9rem; text-align: center;
-  font-size: 0.75rem; color: rgb(231 230 226 / 0.5); transition: opacity 0.3s;
+.hero-cue {
+  position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  font-size: 0.9rem; font-weight: 500; color: rgb(231 230 226 / 0.85); white-space: nowrap;
+  transition: opacity 0.4s;
+}
+.hero-cue-track {
+  position: relative; width: 2px; height: 56px;
+  background: rgb(231 230 226 / 0.25); overflow: hidden;
+}
+.hero-cue-dot {
+  position: absolute; left: -3px; top: -8px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ember);
+  animation: cue-drop 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes cue-drop {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(64px); opacity: 0; }
 }
 /* Without motion: the card and the hint are normal flow, the question is static */
-.hero-stage:not([data-motion="on"]) .hero-hint { display: none; }
+.hero-stage:not([data-motion="on"]) .hero-cue { display: none; }
 .hero-stage:not([data-motion="on"]) .hero-q::after { content: "How do you have pain if you have full range of motion?"; }
 @media (min-width: 640px) {
   .hero-copy { left: 2.5rem; right: 2.5rem; bottom: 2.5rem; }
@@ -435,6 +452,7 @@ details[open] .plus {
   .hero-stage[data-motion="on"] { height: auto; }
   .hero-stage[data-motion="on"] .hero-pin { position: relative; height: auto; }
   .dissolve { display: none; }
+  .hero-cue-dot { animation: none; }
 }
 /* The hero card must not be a scroll container, or the stage cannot pin */
 .card.hero-shell { overflow: clip; }

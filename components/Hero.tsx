@@ -42,7 +42,7 @@ export default function Hero() {
   const h1 = useRef<HTMLHeadingElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const q = useRef<HTMLParagraphElement>(null);
-  const hint = useRef<HTMLParagraphElement>(null);
+  const hint = useRef<HTMLDivElement>(null);
   const photo = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -109,9 +109,12 @@ export default function Hero() {
               <p ref={q} className="hero-q" aria-hidden="true" />
               <p className="sr-only">{CHECK.question}</p>
             </div>
-            <p ref={hint} className="hero-hint">
-              Scroll
-            </p>
+            <div ref={hint} className="hero-cue" aria-hidden="true">
+              <span className="hero-cue-track">
+                <span className="hero-cue-dot" />
+              </span>
+              <span>Scroll to reveal</span>
+            </div>
           </div>
         </div>
         <div className="relative px-6 sm:px-10 pt-10 sm:pt-14 pb-10 sm:pb-14">
