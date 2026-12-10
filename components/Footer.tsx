@@ -25,8 +25,8 @@ export default function Footer() {
       </svg>
       <div className="relative px-6 sm:px-10 pt-20 pb-10 grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <p className="h-md display">Take your body back, together?</p>
-          <p className="mt-3 text-bone/70 max-w-sm">Start with the free routine and move with Will every day.</p>
+          <p className="h-md display">Ten minutes a day. Every joint.</p>
+          <p className="mt-3 text-bone/70 max-w-sm">Start with one free routine. Then decide.</p>
         </div>
         <div>
           <p className="font-medium mb-3">Quick links</p>

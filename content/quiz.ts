@@ -3,36 +3,36 @@
 
 export const QUIZ_STEPS = [
   {
-    question: "What do you feel most right now?",
+    question: "What do you want back?",
     options: [
-      "Stiff, like my body is 20 years older",
+      "Getting on the floor with my kids",
+      "Training the way I used to",
+      "Mornings without the back thing",
+      "Feeling like my body is mine again",
+    ],
+  },
+  {
+    question: "What's in the way?",
+    options: [
       "Pain in my back, hips, or shoulders",
-      "No time, no energy",
+      "Stiff, like I'm 20 years older",
+      "No time",
       "No gym, no equipment",
     ],
   },
   {
-    question: "What did you used to do?",
-    options: [
-      "Played a sport",
-      "Trained hard, then life happened",
-      "Never really trained",
-      "Rebuilding after injury or surgery",
-    ],
-  },
-  {
-    question: "How much time can you give it?",
-    options: ["Ten minutes a day", "A few times a week", "I don't know yet"],
+    question: "Can you give it ten minutes a day?",
+    options: ["Yes", "Most days", "I don't know yet"],
   },
 ];
 
 export const QUIZ = {
-  stepLabel: "Step",
+  stepLabel: "Question",
   next: "Next",
   back: "Back",
-  footnote: "Check if the daily routine fits you. No pressure, no spam.",
+  footnote: "Three questions. Then the routine is yours.",
   done: {
-    heading: "Good. Start here.",
-    body: "The full daily routine, exactly as I do it. Ten minutes. Tell me where to send it.",
+    heading: "Good. Here's where you start.",
+    body: "One full routine, exactly as I do it, ten minutes. Where do I send it?",
   },
 };

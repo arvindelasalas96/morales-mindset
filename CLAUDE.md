@@ -54,9 +54,19 @@ Palette (CSS custom properties in app/globals.css):
   --ink:   #0D0D0D  Footer only.
 
 Type:
-  Display: Anton (self-hosted, app/fonts/anton.woff2), the free stand-in
-  for Formula Condensed. Every headline uppercase, line height 0.88.
+  Display: Bricolage Grotesque 800 (self-hosted variable woff2), sentence
+  case, tight tracking. Never all caps, never Anton or Impact: the caps
+  condensed look read as a template. Numbers use .num.
   Body: Instrument Sans (self-hosted), 400 and 500.
+
+Copy rules (from Dennis's 2026-12-08 sales training, applied to Will):
+  Lead with an insight the reader does not know about their own body,
+  then one measurable claim, then one ask, then stop. Sell the outcome
+  (play with your kids, mornings without the back thing), never the
+  product (a routine, a membership). Proof is numbers, not adjectives
+  (content/story.ts RECEIPTS). No bullet lists in copy; write sentences
+  in Will's cadence. Every photo sits in a card no wider than its own
+  pixels; never upscale.
 
 Surfaces: every photo, video and panel is a rounded inset card (22px, 14px
 for small). A 14px frame around the hero and the final CTA. Film grain
@@ -75,14 +85,16 @@ Motion (components/Smooth.tsx, Reveal.tsx, Loader.tsx, ZoomGrid.tsx):
   Marquee band, CSS keyframes. Everything off under reduced motion, and
   content is fully visible without JavaScript (the no-js class).
 
-Page order (app/page.tsx): Loader, Hero (nav inside the frame, headline,
-3-step quiz, kit chip, wordmark bleeding off the bottom), statement "You
-don't need a gym", ZoomGrid "I'm no different than you", Stats (1 stick,
-2 balls, 10 minutes), Marquee "Use difficulty in your favor", dark rows
-(The routine, What I teach, The daily, Will), red BigWord "Consistency"
-with a photo collage and Follow, Stories, full-bleed video with PLAY,
-red WillStory with Read more, FAQ, closing line, final CTA with the quiz,
-footer with copy-email and back to top.
+Page order (app/page.tsx), which follows the sale: Loader, split Hero
+(insight, claim, proof line, one ask, the 3-question quiz: what do you
+want back, what is in the way, ten minutes), dark rows (the insight "How
+do you have pain if you have full range of motion", What I teach, The
+daily with the price card, Will with his bio), Receipts (numbers only),
+"You don't need a gym, you need a stick", ZoomGrid "The world is your
+gym", Stats (1 stick, 2 balls, 10 minutes), Marquee, Stories (the
+friend), TEDx video block, red WillStory with Read more, red
+"Consistency is freedom" collage with Follow, FAQ, final CTA with the
+quiz, footer.
 
 ## Content
 

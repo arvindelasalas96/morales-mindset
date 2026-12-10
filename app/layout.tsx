@@ -8,11 +8,11 @@ import { SITE_NAME, SITE_TAGLINE } from "@/content/links";
 import { HERO } from "@/content/story";
 
 // Self-hosted fonts (SIL Open Font License), Latin subset.
-const anton = localFont({
-  src: "./fonts/anton.woff2",
-  variable: "--font-anton",
+const bricolage = localFont({
+  src: "./fonts/bricolage-grotesque.woff2",
+  variable: "--font-bricolage",
   display: "swap",
-  weight: "400",
+  weight: "200 800",
 });
 
 const instrument = localFont({
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${anton.variable} ${instrument.variable} no-js`}>
+    <html lang="en" className={`${bricolage.variable} ${instrument.variable} no-js`}>
       <body id="top" className="min-h-dvh flex flex-col">
         <a
           href="#main"

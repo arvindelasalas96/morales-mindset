@@ -16,7 +16,7 @@ export default function WillStory() {
     <section className="on-dark bg-ember text-night relative overflow-hidden px-6 sm:px-10 py-24 sm:py-32">
       <div className="grain-local" aria-hidden="true" />
       <Parallax y={-5} className="absolute left-0 right-0 bottom-[-0.1em]">
-        <p className="wordmark text-night/90" aria-hidden="true">
+        <p className="wordmark text-night/80" aria-hidden="true">
           Will
         </p>
       </Parallax>
@@ -28,7 +28,7 @@ export default function WillStory() {
         </Parallax>
         <div className="lg:pt-10">
           <Eyebrow>Omaha, Nebraska</Eyebrow>
-          <Lines as="h2" className="h-md mt-3 text-bone" lines={["From stripped away", "to summit"]} />
+          <Lines as="h2" className="h-md mt-3 text-bone" lines={["Everything was stripped away.", "This is what I did next."]} />
           {!open ? (
             <>
               <p className="mt-5 text-night/90">{teaser}</p>

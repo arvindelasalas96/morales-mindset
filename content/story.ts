@@ -8,13 +8,26 @@ export const BIO =
   "Will Morales believes consistency is freedom. He's the founder of Morales Mindset, OMYA's Vitality Coach, a TEDx speaker, and a father of four. He helps driven leaders and parents build a body they can count on, move better, and keep the promises they make to themselves when life gets messy. Fundamentals never go out of style.";
 
 export const HERO = {
-  headline: ["Take your body back.", "Ten minutes a day."],
+  // The insight first (what they don't know), then the measurable claim.
+  insight: "Your back hurts because your joints stopped moving.",
+  insight2: "Not because you're old.",
+  claim: "Ten minutes a day, every joint, full range of motion. How do you have pain if you have full range of motion?",
+  proof: "From a guy who broke 16 vertebrae at 23, couldn't afford surgery, and rebuilt from two-pound weights.",
   wordmark: "Morales",
   chip: "Omaha, Nebraska",
-  sub: "A daily joint-by-joint practice from a normal guy who rebuilt his own body twice. No gym required. I'm no different than you.",
-  primary: { label: "Get the free routine", href: "/free" },
-  secondary: { label: "Read my story", href: "/story" },
+  primary: { label: "Send me the free routine", href: "/free" },
+  secondary: { label: "How it works", href: "/#insight" },
 };
+
+// Receipts. Numbers Will said, nothing added.
+export const RECEIPTS = [
+  { n: "16", label: "vertebrae broken at 23. No surgery. Rebuilt from two-pound weights." },
+  { n: "10", label: "years to get his strength and confidence back, one joint at a time." },
+  { n: "1st", label: "in his weight class at IKFF Worlds, kettlebell long cycle." },
+  { n: "36", label: "when prostate cancer hit. Half marathon three months after surgery." },
+  { n: "40", label: "at his first Ironman. Then the height of Everest in 36 hours." },
+  { n: "$5", label: "for the PVC pipe that does more than his old gym membership did." },
+];
 
 export const QUESTION = "How do you have pain if you have full range of motion?";
 

@@ -19,7 +19,7 @@ export function Stats() {
   return (
     <section className={`${wrap} pt-10 pb-24 sm:pb-32`}>
       <div className="text-center">
-        <Lines as="h2" className="h-lg" lines={["All you need", "to move again"]} />
+        <Lines as="h2" className="h-lg" lines={["Everything you need", "costs about five dollars."]} />
       </div>
       <div className="mt-14 grid gap-4 sm:grid-cols-3 max-w-6xl mx-auto">
         {STATS.map((s, i) => {
@@ -33,9 +33,9 @@ export function Stats() {
                 <span className="absolute top-4 right-4 h-2.5 w-2.5 rounded-full bg-ember" aria-hidden="true" />
                 <Art className="relative w-1/2 h-auto text-ember" />
                 <div className="relative">
-                  <p className="display text-[clamp(3.5rem,7vw,6rem)] leading-[0.85]">
+                  <p className="num text-[clamp(3.5rem,7vw,6rem)]">
                     {s.big}
-                    <span className="block text-[0.42em]">{s.small}</span>
+                    <span className="block text-[0.4em] font-bold tracking-tight">{s.small}</span>
                   </p>
                   <p className="mt-3 text-sm text-bone/70">{s.note}</p>
                 </div>
@@ -55,11 +55,11 @@ export function Marquee({ text }: { text: string }) {
     <section className="on-dark bg-night text-bone py-8 sm:py-10 border-y border-bone/10 relative">
       <div className="grain-local" aria-hidden="true" />
       <div className="marquee" aria-label={text}>
-        <div className="marquee-track display text-[clamp(2.4rem,6vw,5rem)]">
+        <div className="marquee-track display text-[clamp(1.8rem,4.5vw,3.6rem)]">
           {items.map((t, i) => (
-            <span key={i} className="flex items-center gap-12">
+            <span key={i} className="flex items-center gap-10 whitespace-nowrap">
               {t}
-              <span aria-hidden="true" className="h-[3px] w-12 bg-bone/60 rounded-full" />
+              <span aria-hidden="true" className="h-3 w-3 bg-ember rounded-full" />
             </span>
           ))}
         </div>
@@ -136,9 +136,9 @@ export function DarkRows() {
     <section className={`on-dark bg-night text-bone ${wrap} py-24 sm:py-36 space-y-28 sm:space-y-44 relative`}>
       <div className="grain-local" aria-hidden="true" />
       <Row
-        id="routine"
-        eyebrow="The routine"
-        lines={["Freedom", "to move"]}
+        id="insight"
+        eyebrow="The part nobody told you"
+        lines={["How do you have pain", "if you have full", "range of motion?"]}
         body={[ROUTINE.lead, ...ROUTINE.body]}
         cta={{ label: "Get the free routine", href: "/free" }}
         media={
@@ -153,44 +153,33 @@ export function DarkRows() {
       <Row
         flip
         eyebrow="What I teach"
-        lines={["Earned,", "not learned"]}
-        body={[TEACHES.lead, TEACHES.closer]}
+        lines={["Earned knowledge,", "not learned knowledge."]}
+        body={[TEACHES.prose, TEACHES.closer]}
         media={
           <div className="on-dark card bg-ember text-bone aspect-[4/5] p-6 sm:p-8 flex flex-col justify-end relative">
-            <Photo media={MEDIA.kbHandstand} className="opacity-90" />
-            <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/30 to-transparent" aria-hidden="true" />
-            <ul className="relative space-y-3 text-sm sm:text-base">
-              {TEACHES.items.map((t) => (
-                <li key={t} className="card-sm bg-bone/15 px-4 py-3">
-                  {t}
-                </li>
-              ))}
-            </ul>
+            <Photo media={MEDIA.kbHandstand} className="opacity-95" sizes="(min-width: 1024px) 50vw, 100vw" />
+            <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent" aria-hidden="true" />
+            <p className="relative text-sm text-bone/85">Years into this practice: a one-arm handstand on a kettlebell. This is coming from a guy who was in bed for months.</p>
           </div>
         }
       />
       <Row
         id="daily"
         eyebrow="The daily"
-        lines={["Do it with me,", "every day"]}
-        body={[MEMBERSHIP.body]}
+        lines={[MEMBERSHIP.heading]}
+        body={[MEMBERSHIP.body, MEMBERSHIP.body2]}
         cta={{ label: `${MEMBERSHIP.button}, $${MEMBERSHIP.monthly} a month`, href: "/membership" }}
         media={
-          <div className="on-dark card bg-ember text-bone aspect-[4/5] p-6 sm:p-8 relative overflow-hidden">
-            <p className="display text-[clamp(2.2rem,5vw,4rem)]">The daily</p>
-            <ul className="mt-6 space-y-2 text-sm">
-              {MEMBERSHIP.includes.map((i) => (
-                <li key={i} className="flex gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-bone shrink-0" />
-                  {i}
-                </li>
-              ))}
-            </ul>
-            <ul className="absolute bottom-6 left-6 right-6 text-xs text-bone/80 space-y-0.5">
-              {NOT_THIS.slice(0, 3).map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
+          <div className="on-dark card bg-ember text-bone aspect-[4/5] p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between">
+            <div>
+              <p className="text-bone/80 text-sm">Morales Mindset Daily</p>
+              <p className="num text-[clamp(3.5rem,7vw,6rem)] mt-2">
+                ${MEMBERSHIP.monthly}
+                <span className="text-[0.3em] font-bold tracking-tight"> a month</span>
+              </p>
+              <p className="text-bone/85 text-sm mt-1">or ${MEMBERSHIP.yearly} a year</p>
+            </div>
+            <p className="text-sm text-bone/90 max-w-xs">{NOT_THIS[3]} Can&apos;t afford it right now? Write me. There are seats for you.</p>
           </div>
         }
       >
@@ -199,17 +188,13 @@ export function DarkRows() {
       <Row
         id="will"
         flip
-        eyebrow="Coach with me"
+        eyebrow="Who's talking"
         lines={["Will Morales"]}
         body={[BIO, COACHING.body]}
         cta={{ label: COACHING.button, href: "/membership" }}
         media={<Seam label="" media={MEDIA.attic} />}
       >
-        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-bone/60 pt-2">
-          {CREDENTIALS.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
+        <p className="text-xs text-bone/60 pt-2">{CREDENTIALS.slice(-3).join(". ")}.</p>
         <p className="text-xs text-bone/60">
           Read: <a href={CARSON_ARTICLE} className="underline underline-offset-4 hover:text-bone" rel="noopener" target="_blank">Will Morales and Ron Carson on health, happiness and resilience</a>
         </p>
@@ -221,14 +206,13 @@ export function DarkRows() {
 /* The red section: giant word behind a photo collage, plus follow */
 export function BigWord({ word }: { word: string }) {
   return (
-    <section id="kit" className="on-dark bg-ember text-night relative overflow-hidden min-h-[100svh] flex items-center scroll-mt-0">
+    <section id="kit" className="on-dark bg-ember text-night relative overflow-hidden min-h-[90svh] flex items-center scroll-mt-0">
       <div className="grain-local" aria-hidden="true" />
-      <Parallax y={-6} className="absolute inset-x-0 top-1/2 -translate-y-1/2">
-        <p className="wordmark text-night text-center !text-[16.5vw]" aria-hidden="true">
-          {word}
-        </p>
-      </Parallax>
-      <div className={`relative ${wrap} w-full py-24 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-center`}>
+      <div className="absolute inset-x-6 sm:inset-x-10 top-10 max-w-xl">
+        <h2 className="h-lg">{word}</h2>
+        <p className="mt-3 text-night/85 max-w-md">Use difficulty in your favor. Use suffering in your favor. That&apos;s what I hope to bring here.</p>
+      </div>
+      <div className={`relative ${wrap} w-full pt-44 pb-16 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-center`}>
         <Parallax y={-16}>
           <Seam label="" ratio="aspect-[3/4]" media={MEDIA.gondola} />
         </Parallax>
@@ -236,7 +220,7 @@ export function BigWord({ word }: { word: string }) {
           <Seam label="" ratio="aspect-square" media={MEDIA.wallHandstand} />
         </Parallax>
         <div className="flex flex-col items-center text-center gap-3 col-span-2 sm:col-span-1">
-          <p className="display text-xl">Follow Will</p>
+          <p className="display text-xl font-bold">Follow Will</p>
           <ul className="flex gap-2">
             {["IG", "TT", "YT"].map((s) => (
               <li key={s} className="h-10 w-10 rounded-full bg-bone text-night grid place-items-center display text-sm">
@@ -250,10 +234,7 @@ export function BigWord({ word }: { word: string }) {
           <Seam label="" ratio="aspect-[3/4]" media={MEDIA.sunValley} />
         </Parallax>
       </div>
-      <div className="absolute left-6 sm:left-10 top-8 text-night">
-        <p className="display text-lg leading-none">Morales Mindset</p>
-        <p className="display text-xs">{KIT.lead}</p>
-      </div>
+
     </section>
   );
 }
@@ -265,7 +246,7 @@ export function Stories() {
       <div className="grain-local" aria-hidden="true" />
       <div className="flex items-end justify-between gap-6 flex-wrap">
         <div className="text-center mx-auto">
-          <Lines as="h2" className="h-lg" lines={["Not my words.", "Theirs."]} />
+          <Lines as="h2" className="h-lg" lines={["One guy from", "the same neighborhood."]} />
         </div>
       </div>
       <div className="mt-14 grid gap-4 lg:grid-cols-3">
@@ -281,8 +262,8 @@ export function Stories() {
         </Fade>
         <Fade delay={0.2}>
           <article className="card border border-bone/20 p-7 sm:p-8 min-h-[22rem] flex flex-col text-bone/70">
-            <h3 className="h-md text-bone/40">Your story here</h3>
-            <p className="mt-4 text-sm">Real words from real members will show here as they come in. Nothing invented.</p>
+            <h3 className="h-md text-bone/40">Yours goes here</h3>
+            <p className="mt-4 text-sm">Do the free routine for a week. If something changed, write me and tell me what. That is the only kind of story that goes on this page.</p>
             <Link href="/free" className="btn btn-ghost mt-auto self-start">
               Start with the free routine
               <Arrow />
@@ -304,7 +285,7 @@ export function VideoBlock() {
           <div className="absolute inset-0 bg-ember/40 mix-blend-multiply" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent" aria-hidden="true" />
           <span className="absolute top-6 right-6 btn btn-ghost !min-h-10 !py-2 text-sm pointer-events-none">Watch</span>
-          <p className="absolute left-6 bottom-6 sm:left-10 sm:bottom-8 h-lg display">TEDx</p>
+          <p className="absolute left-6 bottom-6 sm:left-10 sm:bottom-8 h-md display">Will at TEDxOmaha</p>
         </YouTube>
       </div>
     </section>

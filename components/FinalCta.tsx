@@ -12,8 +12,8 @@ export default function FinalCta() {
         <div className="grain-local" aria-hidden="true" />
         <div className="relative grid gap-8 lg:grid-cols-2 w-full items-end">
           <div>
-            <Lines as="h2" className="h-xl" lines={["Ready to take", "your body back?"]} />
-            <p className="mt-4 text-bone/80">The first step is the hardest, and the strongest.</p>
+            <Lines as="h2" className="h-xl" lines={["Ten minutes tomorrow morning.", "That's the whole ask."]} />
+            <p className="mt-4 text-bone/80 max-w-md">Answer three questions and the routine is in your inbox. Do it once. Then decide.</p>
           </div>
           <Quiz className="lg:justify-self-end w-full max-w-md" />
         </div>
