@@ -27,7 +27,7 @@ export default function StoryPage() {
           ))}
           {TED_TALK_URL ? (
             <a href={TED_TALK_URL} className="btn btn-night" rel="noopener" target="_blank">
-              Watch the TED talk
+              Watch the TEDx talk
             </a>
           ) : (
             <div className="seam card py-8 max-w-md">TED talk embed goes here once Will sends the link.</div>

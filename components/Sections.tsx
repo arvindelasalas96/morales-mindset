@@ -9,7 +9,8 @@ import { CREDENTIALS, FRIEND } from "@/content/credentials";
 import { STORY_CLOSER } from "@/content/story";
 import Photo from "@/components/Photo";
 import YouTube from "@/components/YouTube";
-import { MEDIA, YOUTUBE_IDS } from "@/content/media";
+import { MEDIA, WILL_VIDEO_IDS, TEDX_ID, CARSON_ARTICLE } from "@/content/media";
+import { BIO } from "@/content/story";
 
 const wrap = "px-6 sm:px-10";
 
@@ -26,7 +27,7 @@ export function Stats() {
           return (
             <Parallax key={s.small} y={[-10, -18, -26][i]} className={i === 1 ? "sm:mt-16" : i === 2 ? "sm:mt-32" : ""}>
               <div className="on-dark card bg-night text-bone aspect-[4/5] p-6 flex flex-col justify-between relative">
-                <Photo media={[MEDIA.garage, MEDIA.vest, MEDIA.tri][i]} sizes="(min-width: 640px) 33vw, 100vw" className="opacity-70" />
+                <Photo media={[MEDIA.tree, MEDIA.ikmf, MEDIA.windmill][i]} sizes="(min-width: 640px) 33vw, 100vw" className="opacity-70" />
                 <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/10" aria-hidden="true" />
                 <div className="grain-local" aria-hidden="true" />
                 <span className="absolute top-4 right-4 h-2.5 w-2.5 rounded-full bg-ember" aria-hidden="true" />
@@ -142,8 +143,8 @@ export function DarkRows() {
         cta={{ label: "Get the free routine", href: "/free" }}
         media={
           <div className="card bg-night aspect-[4/5] w-full relative">
-            <YouTube id={YOUTUBE_IDS[1]} title="Will's daily routine">
-              <Photo media={MEDIA.thumb9090} />
+            <YouTube id={WILL_VIDEO_IDS[0]} title="Will's daily routine">
+              <Photo media={MEDIA.windmill} />
               <div className="absolute inset-0 bg-night/30" aria-hidden="true" />
             </YouTube>
           </div>
@@ -156,7 +157,9 @@ export function DarkRows() {
         body={[TEACHES.lead, TEACHES.closer]}
         media={
           <div className="on-dark card bg-ember text-bone aspect-[4/5] p-6 sm:p-8 flex flex-col justify-end relative">
-            <ul className="space-y-3 text-sm sm:text-base">
+            <Photo media={MEDIA.kbHandstand} className="opacity-90" />
+            <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/30 to-transparent" aria-hidden="true" />
+            <ul className="relative space-y-3 text-sm sm:text-base">
               {TEACHES.items.map((t) => (
                 <li key={t} className="card-sm bg-bone/15 px-4 py-3">
                   {t}
@@ -198,15 +201,18 @@ export function DarkRows() {
         flip
         eyebrow="Coach with me"
         lines={["Will Morales"]}
-        body={[COACHING.body]}
+        body={[BIO, COACHING.body]}
         cta={{ label: COACHING.button, href: "/membership" }}
-        media={<Seam label="" media={MEDIA.gravel} />}
+        media={<Seam label="" media={MEDIA.attic} />}
       >
         <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-bone/60 pt-2">
           {CREDENTIALS.map((c) => (
             <li key={c}>{c}</li>
           ))}
         </ul>
+        <p className="text-xs text-bone/60">
+          Read: <a href={CARSON_ARTICLE} className="underline underline-offset-4 hover:text-bone" rel="noopener" target="_blank">Will Morales and Ron Carson on health, happiness and resilience</a>
+        </p>
       </Row>
     </section>
   );
@@ -224,10 +230,10 @@ export function BigWord({ word }: { word: string }) {
       </Parallax>
       <div className={`relative ${wrap} w-full py-24 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-center`}>
         <Parallax y={-16}>
-          <Seam label="" ratio="aspect-[3/4]" media={MEDIA.yurt} />
+          <Seam label="" ratio="aspect-[3/4]" media={MEDIA.gondola} />
         </Parallax>
         <Parallax y={10} className="sm:-mt-24">
-          <Seam label="" ratio="aspect-square" media={MEDIA.handstand} />
+          <Seam label="" ratio="aspect-square" media={MEDIA.wallHandstand} />
         </Parallax>
         <div className="flex flex-col items-center text-center gap-3 col-span-2 sm:col-span-1">
           <p className="display text-xl">Follow Will</p>
@@ -241,7 +247,7 @@ export function BigWord({ word }: { word: string }) {
           <p className="text-xs text-night/60">Handles coming</p>
         </div>
         <Parallax y={-22} className="sm:mt-24">
-          <Seam label="" ratio="aspect-[3/4]" media={MEDIA.tri} />
+          <Seam label="" ratio="aspect-[3/4]" media={MEDIA.sunValley} />
         </Parallax>
       </div>
       <div className="absolute left-6 sm:left-10 top-8 text-night">
@@ -293,12 +299,12 @@ export function VideoBlock() {
   return (
     <section className={`on-dark bg-night text-bone ${wrap} pb-24 sm:pb-32`}>
       <div className="card bg-[#0b1f1d] aspect-[16/10] sm:aspect-[21/9] relative">
-        <YouTube id={YOUTUBE_IDS[0]} title="Meet Will">
-          <Photo media={MEDIA.thumbBand} sizes="100vw" />
+        <YouTube id={TEDX_ID} title="Will's TEDx talk">
+          <Photo media={MEDIA.tedx} sizes="100vw" className="object-[50%_35%]" />
           <div className="absolute inset-0 bg-ember/40 mix-blend-multiply" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent" aria-hidden="true" />
           <span className="absolute top-6 right-6 btn btn-ghost !min-h-10 !py-2 text-sm pointer-events-none">Watch</span>
-          <p className="absolute left-6 bottom-6 sm:left-10 sm:bottom-8 h-lg display">Daily</p>
+          <p className="absolute left-6 bottom-6 sm:left-10 sm:bottom-8 h-lg display">TEDx</p>
         </YouTube>
       </div>
     </section>

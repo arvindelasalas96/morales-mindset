@@ -23,7 +23,7 @@ export default function WillStory() {
       <div className="relative grid gap-10 lg:grid-cols-2 lg:gap-16 items-start">
         <Parallax y={-10}>
           <div className="card bg-night aspect-[4/5] max-w-md relative">
-            <Photo media={MEDIA.camp} />
+            <Photo media={MEDIA.ironman} />
           </div>
         </Parallax>
         <div className="lg:pt-10">

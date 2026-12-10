@@ -106,8 +106,13 @@ confirm with Will before launch.
 - Hero video of Will doing the routine (components/Hero.tsx): today the
   intro video's poster frame sits there with a slow push in. The old site's
   intro.mp4 (1.8 MB, 45 s) can replace it once it can be fetched.
-- Original, full-size photos (the current ones are browser captures).
-- TED talk link (content/story.ts, TED_TALK_URL).
+- Will sent 11 originals on 2026-12-10 (content/media.ts, "Originals Will
+  sent"); the old-site captures remain for a few grid tiles. His two raw
+  video masters (WILL_7-9-11.mp4, WILL MORALES 3 QUESTIONS.mp4, 3.7 GB and
+  3.3 GB on Drive) need uploading to YouTube or a video host before they
+  can be embedded; the Drive files are not usable on the site directly.
+- Bio (content/story.ts BIO) and TEDx (iZTsKFY9tUY) are in. Two more
+  YouTube videos (WILL_VIDEO_IDS) have no titles yet.
 - Kyle's name and photo, after his OK.
 - Stripe checkout links (content/membership.ts, CHECKOUT_MONTHLY,
   CHECKOUT_YEARLY). Until set, the buttons point at the free routine.

@@ -60,7 +60,7 @@ export default function Hero() {
       <div className="on-dark card bg-night text-bone min-h-[calc(100svh-var(--frame))] relative isolate">
         {/* Poster from Will's intro video. Swap for the muted looping video once Will sends it. */}
         <div className="absolute inset-0 -z-10 hero-bg" aria-hidden="true">
-          <Photo media={MEDIA.poster} priority sizes="100vw" className="object-[50%_30%]" />
+          <Photo media={MEDIA.kbHandstand} priority sizes="100vw" className="object-[50%_60%]" />
         </div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/90 via-night/45 to-night/30" aria-hidden="true" />
         <div className="grain-local" aria-hidden="true" />
